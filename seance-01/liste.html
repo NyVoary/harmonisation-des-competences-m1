@@ -8,29 +8,24 @@
   <title>Équipements | Prêt de matériel</title>
 </head>
 <body>
-  <!-- TODO 1 (NAVIGATION) : remplacer tout ce <header> par une <nav class="navbar navbar-expand-md ..."> Bootstrap.
-       Structure à reproduire depuis la doc "Navbar" (getbootstrap.com/docs/5.3/components/navbar/) :
-         - un <div class="container"> à l'intérieur
-         - la marque : <a class="navbar-brand"> avec "Prêt de matériel"
-         - le bouton hamburger : <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
-         - le bloc repliable : <div class="collapse navbar-collapse" id="menu"> contenant <ul class="navbar-nav"> avec
-           les liens en <li class="nav-item"><a class="nav-link">
-         - sur CE fichier (liste.html), le lien "Équipements" doit avoir en plus la classe "active" (et aria-current="page") -->
-  <header>
-    <h1>Prêt de matériel</h1>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="liste.html">Équipements</a>
-      <a href="formulaire.html">Nouveau prêt</a>
-    </nav>
-  </header>
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Prêt de matériel</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="liste.html" class="active" aria-current="page">Équipements</a></li>
+          <li class="nav-item"><a class="nav-link" href="formulaire.html">Nouveau prêt</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-  <!-- TODO 2 (MISE EN PAGE) : class="container my-4" sur ce <main> pour centrer le contenu et mettre des marges haut/bas (déjà fait) -->
   <main class="container my-4">
     <h2>Équipements</h2>
-    <!-- TODO 5 et 6 (FORMULAIRE, BOUTON PRINCIPAL) : rien à faire dans cette page, ça se passe dans formulaire.html -->
-
-    <!-- TODO 3a (TABLEAU) : ajouter class="table table-striped table-hover" sur ce <table> (lignes rayées + survol) -->
     <table class="table table-striped table-hover">
       <thead>
         <tr>
@@ -38,35 +33,29 @@
         </tr>
       </thead>
       <tbody>
-        <!-- TODO 3b (PASTILLES) : dans chaque ligne, entourer l'état d'un <span class="badge text-bg-...">Texte</span>
-               Disponible -> text-bg-success (vert) | En prêt -> text-bg-warning (orange) | En panne -> text-bg-danger (rouge)
-             TODO 4 (BOUTON "Voir") : sur chaque <a>, ajouter class="btn btn-outline-primary btn-sm" (petit, contour bleu)
-             Pense à faire les 4 lignes. -->
         <tr>
-          <td>VP-001</td><td>Vidéoprojecteur</td><td>Disponible</td>
-          <td><a href="___">Voir</a></td>
+          <td>VP-001</td><td>Vidéoprojecteur</td><td><span class="badge text-bg-success">Disponible</span></td>
+          <td><a href="___" class="btn btn-primary">Voir</a></td>
         </tr>
         <tr>
-          <td>ORD-002</td><td>Ordinateur portable</td><td>En prêt</td>
-          <td><a href="___">Voir</a></td>
+          <td>ORD-002</td><td>Ordinateur portable</td><td><span class="badge text-bg-warning">En prêt</span></td>
+          <td><a href="___" class="btn btn-primary">Voir</a></td>
         </tr>
         <tr>
-          <td>CAM-003</td><td>Caméra</td><td>En panne</td>
-          <td><a href="___">Voir</a></td>
+          <td>CAM-003</td><td>Caméra</td><td><span class="badge text-bg-danger">En panne</span></td>
+          <td><a href="___" class="btn btn-primary">Voir</a></td>
         </tr>
         <tr>
-          <td>MIC-004</td><td>Microphone</td><td>Disponible</td>
-          <td><a href="___">Voir</a></td>
+          <td>MIC-004</td><td>Microphone</td><td><span class="badge text-bg-success">Disponible</span></td>
+          <td><a href="___" class="btn btn-primary">Voir</a></td>
         </tr>
       </tbody>
     </table>
   </main>
 
-  <!-- TODO 7 (PIED DE PAGE) : sur <footer> ajouter class="text-center text-body-secondary border-top py-3 mt-5"
-       (texte centré et discret, ligne de séparation en haut, espace autour) -->
-  <footer>
+  <footer class="text-center text-body-secondary border-top py-3 mt-5">
     <p>© 2026 ITUniversity</p>
-  </footer>
+  </footer >
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

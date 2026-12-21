@@ -8,64 +8,67 @@
   <title>Équipements | Prêt de matériel</title>
 </head>
 <body>
-  <!-- TODO 1 (NAVIGATION) : même navbar que dans liste.html (copie-la), MAIS ici c'est le lien "Nouveau prêt"
-       qui porte la classe "active" (et aria-current="page"), pas "Équipements". -->
-  <header>
-    <h1>Prêt de matériel</h1>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="liste.html">Équipements</a>
-      <a href="formulaire.html">Nouveau prêt</a>
-    </nav>
-  </header>
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Prêt de matériel</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="liste.html">Équipements</a></li>
+          <li class="nav-item"><a class="nav-link" href="formulaire.html" class="active" aria-current="page">Nouveau prêt</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-  <!-- TODO 2 (MISE EN PAGE) : ajouter class="container my-4" sur ce <main> -->
-  <main>
+  <main class="container my-4">
     <h2>Nouveau prêt</h2>
     <form action="#" method="post">
 
-    <!-- TODO 5a (CHAMPS) : pour CHAQUE champ ci-dessous :
-           - <label> : ajouter class="form-label"
-           - <input> (text, email) et <textarea> : ajouter class="form-control"
-           - <select> : ajouter class="form-select"
-         Optionnel : entourer chaque label+champ d'un <div class="mb-3"> pour espacer les champs. -->
-    <label for="emprunteur">Nom de l'emprunteur</label>
-    <input type="text" id="emprunteur" name="nom" required>
+    <div class="mb-3">
+        <label for="emprunteur" class="form-label">Nom de l'emprunteur</label>
+        <input type="text" id="emprunteur" name="nom" class="form-control" required>
+    </div>
+    
+    <div class="mb-3">
+        <label for="email" class="form-label">E-mail</label>
+        <input type="email" id="email" name="email" class="form-control" required>
+    </div>
 
-    <label for="email">E-mail</label>
-    <input type="email" id="email" name="email" required>
+    <div class="mb-3">
+        <label for="equipement" class="form-label">Équipement</label>
+        <select id="equipement" name="equipement" class="form-select">
+            <option value="VP-001">Vidéoprojecteur</option>
+            <option value="ORD-002">Ordinateur portable</option>
+            <option value="CAM-003">Caméra</option>
+            <option value="MIC-004">Microphone</option>
+        </select>
+    </div>
 
-    <label for="equipement">Équipement</label>
-    <select id="equipement" name="equipement">
-        <option value="VP-001">Vidéoprojecteur</option>
-        <option value="ORD-002">Ordinateur portable</option>
-        <option value="CAM-003">Caméra</option>
-        <option value="MIC-004">Microphone</option>
-    </select>
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <label for="date_sortie" class="form-label">Date de sortie</label>
+        <input type="date" id="date_sortie" name="date_sortie" class="form-control" required>
+      </div>
+      <div class="col-md-6">
+        <label for="date_retour" class="form-label">Retour prévu</label>
+        <input type="date" id="date_retour" name="date_retour" class="form-control" required>
+      </div>
+    </div>
 
-    <!-- TODO 5b (DATES CÔTE À CÔTE dès md) : entourer les 2 blocs de dates ci-dessous ainsi :
-           <div class="row mb-3">
-             <div class="col-md-6"> label + input "date_sortie" (avec form-label / form-control) </div>
-             <div class="col-md-6"> label + input "date_retour" (avec form-label / form-control) </div>
-           </div>
-         Sur mobile (< md) les deux champs s'empilent, à partir de md ils sont côte à côte. -->
-    <label for="date_sortie">Date de sortie</label>
-    <input type="date" id="date_sortie" name="date_sortie" required>
+    <div class="mb-3">
+        <label for="remarques" class="form-label">Remarques</label>
+        <textarea id="remarques" name="remarques" rows="3" class="form-control"></textarea>
+    </div>
 
-    <label for="date_retour">Retour prévu</label>
-    <input type="date" id="date_retour" name="date_retour" required>
-
-    <label for="remarques">Remarques</label>
-    <textarea id="remarques" name="remarques" rows="3"></textarea>
-
-    <!-- TODO 6 (BOUTON PRINCIPAL) : ajouter class="btn btn-primary" sur ce <button> (bouton plein) -->
-    <button type="submit">Enregistrer le prêt</button>
+    <button type="submit" class="btn btn-primary">Enregistrer le prêt</button>
     </form>
   </main>
 
-  <!-- TODO 3 et 4 (TABLEAU, BOUTON "Voir") : rien à faire dans cette page, ça se passe dans liste.html -->
-  <!-- TODO 7 (PIED DE PAGE) : class="text-center text-body-secondary border-top py-3 mt-5" sur <footer> -->
-  <footer>
+  <footer class="text-center text-body-secondary border-top py-3 mt-5">
     <p>© 2026 ITUniversity</p>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
