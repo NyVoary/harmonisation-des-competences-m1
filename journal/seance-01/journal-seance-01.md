@@ -63,7 +63,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** : partie 1, niveau 2
+- **Partie / niveau** : partie 2, niveau 1
 - **Essai seul avant le prompt** (durée, résultat) : 1 min, j'ai répondu à la question quelle différence entre `id` et `name` mais je n'étais pas sûre de mes réponses. Alors j'ai demandé une clarification. J'ai répondu : "`id` c'est pour les attributs CSS et `name` c'est le nom des labels des valeurs des champs."
 - **Prompt envoyé** : Est-ce que je dis vrai dans la réponse pour la distinction entre `id` et `name`? Si non, est-ce que tu pourrais me l'expliquer?
 - **Réponse retenue** (résumé) : `id` est un identifiant unique d'un élément dans la page. Il sert à relier le label et le champ et à cibler l'élément avec le CSS et/ou JavaScript. `name` n'est pas le nom d'un label : c'est la clé de la valeur envoyée au serveur.
