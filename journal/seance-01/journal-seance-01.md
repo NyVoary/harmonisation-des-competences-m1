@@ -35,8 +35,8 @@ Une ligne par étape, remplie pendant le travail.
 | 17:09 | 1 | Copie du code de base de liste.html. Remplissage des "___". Ajout de 3 équipements. Test dans navigateur. Erreur 503 pour https://validator.w3.org/ donc, test pas encore passé (capture d'écran disponible dans journal\seance-01\captures\image.png) | A part l'erreur 503, rien de particulier | - |
 | 17:23 | 2 | Copie du squelette et remplissage des trous. Test dans navigateur. Test de la validation native. Et test de focus des champs à ramplir dans la formulaire. | - | - |
 | 17:42 | 3 | Copie des 2 boutd de code dans liste.html et dans formulaire.html. Suivi des instructions TODOs. | Compréhension du sujet. | Demande d'explication à IA. |
-| 18:29 | 4 | | | |
-| | 5 | | | |
+| 18:29 | 4 | Navigation dans navigateur et modifications des dimensions en 360x1280px puis en 768x1280px. Captures d'écrans de liste.html et de formulaire.html | Incompréhension du sujet. | J'ai laissé comme tel parce que je ne savais plus où revenir à l'état d'origine pour les mobiles. |
+| 18:54 | 5 | Copie du liste.html et rajout d'un nouveau lien detail?html. Construction de la page en suivant l'image d'instruction. Test des liens dans le navigateur. | Faire le lien entre Emprunter et la page de formulaire. | J'ai repris le bouton "Voir" dans liste.html. |
 | | 6 | | | |
 
 ### Questions posées par le TP
