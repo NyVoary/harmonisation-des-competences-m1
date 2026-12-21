@@ -32,7 +32,7 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 17:09 | 1 |  | | |
+| 17:09 | 1 | Copie du code de base de liste.html. Remplissage des "___". Ajout de 3 équipements. Erreur 503 pour https://validator.w3.org/ donc, test pas encore passé (capture d'écran disponible dans journal\seance-01\captures\image.png) | A part l'erreur 503, rien de particulier | - |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -43,7 +43,8 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : `meta viewport` indique au navigateur mobile d'utiliser la largeur réelle de l'écran. Sans cette balise, le téléphone affiche la page comme sur un ordinateur, puis la réduit : tout devient minuscule.
+> Réponse : Il faut `thead` et `tbody` pour bien faire la distinction entre les en-têtes et les corps des tableaux.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
