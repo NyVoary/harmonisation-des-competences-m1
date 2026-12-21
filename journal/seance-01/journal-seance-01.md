@@ -32,8 +32,8 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 17:09 | 1 | Copie du code de base de liste.html. Remplissage des "___". Ajout de 3 équipements. Erreur 503 pour https://validator.w3.org/ donc, test pas encore passé (capture d'écran disponible dans journal\seance-01\captures\image.png) | A part l'erreur 503, rien de particulier | - |
-| | 2 | | | |
+| 17:09 | 1 | Copie du code de base de liste.html. Remplissage des "___". Ajout de 3 équipements. Test dans navigateur. Erreur 503 pour https://validator.w3.org/ donc, test pas encore passé (capture d'écran disponible dans journal\seance-01\captures\image.png) | A part l'erreur 503, rien de particulier | - |
+| 17:23 | 2 | Copie du squelette et remplissage des trous. Test dans navigateur. Test de la validation native. Et test de focus des champs à ramplir dans la formulaire. | - | - |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -48,7 +48,8 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : `id` est utilisé pour ce qui est côté navigateur et doit être unique tandis que `name` est utilisé pour ce qui est côté serveur comme clé de données et peut ne pas être unique.
+> Réponse : C'est `name` qui servira à PHP.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
@@ -62,13 +63,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : partie 1, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 1 min, j'ai répondu à la question quelle différence entre `id` et `name` mais je n'étais pas sûre de mes réponses. Alors j'ai demandé une clarification. J'ai répondu : "`id` c'est pour les attributs CSS et `name` c'est le nom des labels des valeurs des champs."
+- **Prompt envoyé** : Est-ce que je dis vrai dans la réponse pour la distinction entre `id` et `name`? Si non, est-ce que tu pourrais me l'expliquer?
+- **Réponse retenue** (résumé) : `id` est un identifiant unique d'un élément dans la page. Il sert à relier le label et le champ et à cibler l'élément avec le CSS et/ou JavaScript. `name` n'est pas le nom d'un label : c'est la clé de la valeur envoyée au serveur.
+- **Réponse rejetée ou modifiée**, avec la raison : modifiée, correct mais trop verbeux pour être retenue comme base d'explication.
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : lecteur de StackOverflow dans https://stackoverflow.com/questions/1397592/difference-between-id-and-name-attributes-in-html et ça semble donner les mêmes explications.
+- **Apprentissage** (une phrase, avec vos mots) : `id` est utilisé pour ce qui est côté navigateur et doit être unique tandis que `name` est utilisé pour ce qui est côté serveur comme clé de données et peut ne pas être unique.
 
 ### Échange n° 2
 
