@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 17:09 | 1 | Copie du code de base de liste.html. Remplissage des "___". Ajout de 3 équipements. Test dans navigateur. Erreur 503 pour https://validator.w3.org/ donc, test pas encore passé (capture d'écran disponible dans journal\seance-01\captures\image.png) | A part l'erreur 503, rien de particulier | - |
 | 17:23 | 2 | Copie du squelette et remplissage des trous. Test dans navigateur. Test de la validation native. Et test de focus des champs à ramplir dans la formulaire. | - | - |
-| | 3 | | | |
+| 17:42 | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -73,6 +73,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
+- **Partie / niveau** : partie3, niveau 2
+- **Essai seul avant le prompt** : 5 min, j'ai fait les deux premières instructions mais le tableau est un peu ambigu pour moi. Alors j'ai demandéd un peu d'aide dans les explications.
+- **Prompt envoyé** : Je suis dans la partie 3, niveau 2. Je ne pense pas avoir très bien compris ce dont on attends de moi à l'issue de cette partie. Tu pourrais m'expliquer? J'ai fini de faire les deux premières indications mais je bloque à la lecture du tableau. Est-ce que tu pourrais m'iniquer par des commentaires où est-ce que je dois faire quoi exactement parce que je suis perdue.
+- **Réponse retenue** : Reprendre liste.html et formulaire.html pour les habiller avec les classes Bootstrap.
+- **Réponse rejetée ou modifiée** : réponse acceptée.
+- **Vérification effectuée** : -
+- **Apprentissage** : 
+
+### Échange n° 3
+
 - **Partie / niveau** :
 - **Essai seul avant le prompt** :
 - **Prompt envoyé** :
@@ -80,8 +90,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
