@@ -1,1 +1,1 @@
-# harmonisation-des-competences-m1
+# m1-pret-materiel
