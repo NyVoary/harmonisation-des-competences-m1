@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 17:42 | 3 | Copie des 2 boutd de code dans liste.html et dans formulaire.html. Suivi des instructions TODOs. | Compréhension du sujet. | Demande d'explication à IA. |
 | 18:29 | 4 | Navigation dans navigateur et modifications des dimensions en 360x1280px puis en 768x1280px. Captures d'écrans de liste.html et de formulaire.html | Incompréhension du sujet. | J'ai laissé comme tel parce que je ne savais plus où revenir à l'état d'origine pour les mobiles. |
 | 18:54 | 5 | Copie du liste.html et rajout d'un nouveau lien detail?html. Construction de la page en suivant l'image d'instruction. Test des liens dans le navigateur. | Faire le lien entre Emprunter et la page de formulaire. | J'ai repris le bouton "Voir" dans liste.html. |
-| | 6 | | | |
+| 19:10 | 6 | Ajouter de :root dans style.css. Modification des classes des nav dans les 3 pages et test dans le navigateur. | - | - |
 
 ### Questions posées par le TP
 
@@ -74,7 +74,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** : partie3, niveau 2
+- **Partie / niveau** : partie 3, niveau 2
 - **Essai seul avant le prompt** : 5 min, j'ai fait les deux premières instructions mais le tableau est un peu ambigu pour moi. Alors j'ai demandéd un peu d'aide dans les explications.
 - **Prompt envoyé** : Je suis dans la partie 3, niveau 2. Je ne pense pas avoir très bien compris ce dont on attends de moi à l'issue de cette partie. Tu pourrais m'expliquer? J'ai fini de faire les deux premières indications mais je bloque à la lecture du tableau. Est-ce que tu pourrais m'iniquer par des commentaires où est-ce que je dois faire quoi exactement parce que je suis perdue.
 - **Réponse retenue** : Reprendre liste.html et formulaire.html pour les habiller avec les classes Bootstrap.
@@ -84,9 +84,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 3
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
+- **Partie / niveau** : partie 6, niveau 3
+- **Essai seul avant le prompt** : 
+- **Prompt envoyé** : On est à la partie 6, niveau 3. Est-ce que tu pourrais m'indiquer par des TODOs où mettre quoi dans les pages html et comment faire pour définir les couleurs dans style.css?
 - **Réponse retenue** :
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
@@ -104,10 +104,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : redéfinir les couleurs de base dans :root dans seance-01\css\style.css. Trouver la convertion en rgb des deux couleurs. Remplacer "bg-dark" par "bg-primary" dans <nav>.
+- **Résultat** (captures dans `journal/seance-01/captures/`) : la navigateur est passé de dark à bleu ITU et les badges des status sont passés à vert ITU.
+- **Limites constatées** : peu de contraste pour le visuel.
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -124,55 +124,55 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> thead : en-tête de tableau, tbody : corps de tableau, head : en-tête de page et main : corps de la page.
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> for c'est pour assosier avec le name pour le côté serveur de la valeur renseigner dans le champ et id c'est pour l'id côté navigateur du champ.
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+>500px et 900px seront diviser par 6 lignes égales.
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> -
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> style.css est lu en premier avant les attributs Bootstrap par défaut.
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> Intérêt c'est que c'est universel et simple à faire et les styles sont directements construites.
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Question à poser en début de séance 2** :
+- **Une notion maintenant claire** : comment personnaliser une couleurs via le :root.
+- **Une notion encore floue** : l'ordre des classes Bootstrap.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : -
+- **Part du travail assistée par l'IA** (estimation en %) : 20%
+- **Question à poser en début de séance 2** : Est-il possible de vraiment se souvenir des ordres des classes Bootstrap au fil des années?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | ☒ |
+| Formulaire HTML | ☐ | ☐ | ☐ | ☒ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Tests responsive | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
+- [x] Pages validées sans erreur
 - [x] Numéro ETU renseigné en tête de journal
 - [x] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
 - [ ] Tag `seance-01` créé et poussé
