@@ -1,4 +1,4 @@
 <?php
-   header('Location: liste.php');
+   header('Location: accueil.php');
    exit;
 

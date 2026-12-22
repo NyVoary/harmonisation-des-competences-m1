@@ -1,6 +1,7 @@
 <?php
 $page = $page ?? '';
 $titres = [
+    'accueil'    => 'Tableau de bord',
     'liste'      => 'Équipements',
     'formulaire' => 'Nouveau prêt',
     'detail'     => 'Détail de l\'équipement',
@@ -24,8 +25,10 @@ $titres = [
     </button>
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link <?= $page === 'accueil' ? 'active' : '' ?>" href="accueil.php" <?= $page === 'accueil' ? 'aria-current="page"' : '' ?>>Accueil</a></li>
         <li class="nav-item"><a class="nav-link <?= $page === 'liste' ? 'active' : '' ?>" href="liste.php" <?= $page === 'liste' ? 'aria-current="page"' : '' ?>>Équipements</a></li>
         <li class="nav-item"><a class="nav-link <?= $page === 'formulaire' ? 'active' : '' ?>" href="formulaire.php" <?= $page === 'formulaire' ? 'aria-current="page"' : '' ?>>Nouveau prêt</a></li>
+        <li class="nav-item"><a class="nav-link <?= $page === 'detail' ? 'active' : '' ?>" href="detail.php" <?= $page === 'detail' ? 'aria-current="page"' : '' ?>>Détail</a></li>
       </ul>
     </div>
   </div>
