@@ -8,6 +8,12 @@
   <title>Équipements | Prêt de matériel</title>
 </head>
 <body>
+  <?php
+  require __DIR__ . '/inc/db.php';
+
+  $pdo = connecter();
+  $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+  ?>
   <nav class="navbar navbar-expand-md navbar-dark bg-primary">
     <div class="container">
       <a class="navbar-brand" href="index.php">Prêt de matériel</a>
@@ -34,22 +40,14 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>VP-001</td><td>Vidéoprojecteur</td><td><span class="badge text-bg-success">Disponible</span></td>
-          <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-        </tr>
-        <tr>
-          <td>ORD-002</td><td>Ordinateur portable</td><td><span class="badge text-bg-warning">En prêt</span></td>
-          <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-        </tr>
-        <tr>
-          <td>CAM-003</td><td>Caméra</td><td><span class="badge text-bg-danger">En panne</span></td>
-          <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-        </tr>
-        <tr>
-          <td>MIC-004</td><td>Microphone</td><td><span class="badge text-bg-success">Disponible</span></td>
-          <td><a href="detail.php" class="btn btn-outline-primary btn-sm">Voir</a></td>
-        </tr>
+        <?php foreach ($equipements as $eq): ?>
+          <tr>
+            <td><?= ___($eq['reference']) ?></td>
+            <td><?= ___($eq['designation']) ?></td>
+            <td><?= e($eq['___']) ?></td>
+            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+          </tr>
+        <?php endforeach; ?>
       </tbody>
     </table>
   </main>
