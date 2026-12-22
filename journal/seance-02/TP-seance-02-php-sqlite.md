@@ -341,17 +341,17 @@ Répondez par écrit dans le journal, de mémoire :
 
 ## 5. Critères de validation
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Le fichier `.sqlite` n'est pas versionné
-- [ ] Les pages liste, détail et formulaire fonctionnent
-- [ ] Toute valeur venant de l'utilisateur passe par une requête préparée
-- [ ] Tout affichage de texte saisi ou lu en base est échappé
-- [ ] Un prêt valide enregistre le prêt et change l'état de l'équipement
-- [ ] Les erreurs de validation s'affichent et conservent la saisie
-- [ ] En-tête et pied de page factorisés dans `inc/`
-- [ ] Les deux expériences sont décrites dans le journal, avec leur correction
-- [ ] Journal rempli : étapes, journal IA, erreurs, expériences, auto-évaluation
-- [ ] Journal poussé dans `journal/seance-02/` du dépôt public, numéro ETU renseigné
+- [x] `php init.php` recrée la base sans erreur
+- [x] Le fichier `.sqlite` n'est pas versionné
+- [x] Les pages liste, détail et formulaire fonctionnent
+- [x] Toute valeur venant de l'utilisateur passe par une requête préparée
+- [x] Tout affichage de texte saisi ou lu en base est échappé
+- [x] Un prêt valide enregistre le prêt et change l'état de l'équipement
+- [x] Les erreurs de validation s'affichent et conservent la saisie
+- [x] En-tête et pied de page factorisés dans `inc/`
+- [x] Les deux expériences sont décrites dans le journal, avec leur correction
+- [x] Journal rempli : étapes, journal IA, erreurs, expériences, auto-évaluation
+- [x] Journal poussé dans `journal/seance-02/` du dépôt public, numéro ETU renseigné
 - [ ] Tag `seance-02` créé et poussé
 
 ---
