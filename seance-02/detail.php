@@ -56,24 +56,6 @@
         <ul>
           <?php foreach ($prets as $pret): ?>
             <li>
-              <?php /* EXPÉRIENCE B (faille XSS). À faire uniquement en local.
-
-                TODO 1 (préparer) : dans le terminal, lancer  php init.php  pour que des équipements soient de nouveau disponibles.
-
-                TODO 2 (SANS échappement) : sur la ligne ci-dessous, remplacer seulement  <?= e($pret['emprunteur']) ?>  par
-                <?= $pret['emprunteur'] ?>
-                (garder le reste de la ligne tel quel). Noter cette ligne dans le journal.
-
-                TODO 3 (enregistrer le prêt piégé) : dans formulaire.php, enregistrer un prêt valide (e-mail, dates, équipement disponible)
-                avec comme nom d'emprunteur exactement :  <script>alert('XSS')</script>
-
-                TODO 4 (observer) : ouvrir la page de l'équipement concerné (detail.php?id=...).
-                Noter ce qui se passe (une fenêtre s'ouvre ?) et regarder le code source de la page (Ctrl+U) à l'endroit du nom.
-
-                TODO 5 (correction) : remettre  e( )  autour de  $pret['emprunteur']  puis recharger la page.
-                Noter ce qui s'affiche maintenant, et le code source (Ctrl+U) à l'endroit du nom.
-
-                TODO 6 (nettoyer) : relancer  php init.php  pour supprimer le prêt piégé de la base. */ ?>
               <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue']) ?>
               <?php if ($pret['date_retour_effective']): ?>
                 (rendu le <?= e($pret['date_retour_effective']) ?>)
