@@ -50,7 +50,8 @@
           $maj->execute(['Prêté', $equipement_id]);
           
           $pdo->commit();
-          header('Location: liste.php');
+          
+          header('Location: detail.php?id=' . $equipement_id);
           exit;
       } catch (PDOException $ex) {
           $pdo->rollBack();
@@ -82,7 +83,6 @@
           <li class="nav-item"><a class="nav-link" href="index.php">Accueil</a></li>
           <li class="nav-item"><a class="nav-link" href="liste.php">Équipements</a></li>
           <li class="nav-item"><a class="nav-link active" href="formulaire.php" aria-current="page">Nouveau prêt</a></li>
-          <li class="nav-item"><a class="nav-link" href="detail.php">Détails</a></li>
         </ul>
       </div>
     </div>

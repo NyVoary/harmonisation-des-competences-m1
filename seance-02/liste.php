@@ -25,7 +25,6 @@
           <li class="nav-item"><a class="nav-link" href="index.php">Accueil</a></li>
           <li class="nav-item"><a class="nav-link active" href="liste.php" aria-current="page">Équipements</a></li>
           <li class="nav-item"><a class="nav-link" href="formulaire.php">Nouveau prêt</a></li>
-          <li class="nav-item"><a class="nav-link" href="detail.php">Détails</a></li>
         </ul>
       </div>
     </div>
