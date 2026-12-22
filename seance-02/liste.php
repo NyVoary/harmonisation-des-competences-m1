@@ -3,13 +3,27 @@
   require __DIR__ . '/inc/db.php';
 
   $pdo = connecter();
-  $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+  $q = trim($_GET['q'] ?? '');
+
+  $stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference');
+  $stmt->execute(['%' . $q . '%']);
+  $equipements = $stmt->fetchAll();
   ?>
   <?php $page = 'liste'; include 'inc/header.php'; ?>
 
 
   <main class="container my-4">
     <h2>Équipements</h2>
+
+    <form action="liste.php" method="get" class="row g-2 mb-3">
+      <div class="col">
+        <input type="text" name="q" value="<?= e($q) ?>" class="form-control" placeholder="Rechercher une désignation">
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Rechercher</button>
+      </div>
+    </form>
+
     <table class="table table-striped table-hover">
       <thead>
         <tr>
