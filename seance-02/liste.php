@@ -42,9 +42,17 @@
       <tbody>
         <?php foreach ($equipements as $eq): ?>
           <tr>
-            <td><?= ___($eq['reference']) ?></td>
-            <td><?= ___($eq['designation']) ?></td>
-            <td><?= e($eq['___']) ?></td>
+            <td><?= e($eq['reference']) ?></td>
+            <td><?= e($eq['designation']) ?></td>
+            <td>
+              <?php if ($eq['etat'] === 'Disponible') { ?>
+                <span class="badge text-bg-success">Disponible</span>
+              <?php } elseif ($eq['etat'] === 'Prêté') { ?>
+                <span class="badge text-bg-warning">En prêt</span>
+              <?php } elseif ($eq['etat'] === 'En panne') { ?>
+                <span class="badge text-bg-danger">En panne</span>
+              <?php } ?>
+            </td>
             <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
           </tr>
         <?php endforeach; ?>
