@@ -352,7 +352,7 @@ Répondez par écrit dans le journal, de mémoire :
 - [x] Les deux expériences sont décrites dans le journal, avec leur correction
 - [x] Journal rempli : étapes, journal IA, erreurs, expériences, auto-évaluation
 - [x] Journal poussé dans `journal/seance-02/` du dépôt public, numéro ETU renseigné
-- [ ] Tag `seance-02` créé et poussé
+- [x] Tag `seance-02` créé et poussé
 
 ---
 
