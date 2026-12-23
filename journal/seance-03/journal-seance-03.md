@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 20:37 | 1 | Copie des code de 1.1 puis teste dans navigateur. COpie de code de 1.2 et changement de index.php. Modification de config et index. | Faire en sorte que la connexion soit ouverte qu'une seule fois par requête. | Modifier db.php et config.php et appeler les deux dans index.php |
-| | 2 | | | |
+| 21:13 | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -106,6 +106,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
+- **Partie / niveau** : partie 2, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : Essaye de faires les motifs qui correspondent à ce qui est accepté.
+- **Prompt envoyé** : Pour 2.1, je sais faire les motifs mais là je ne comprends pas trop. Je sais que pour permettre d'avoir 3 dans /equipements/3, il faut mettre #(\d)^$# ou une chose dans ce genre. Mais pour refuser je ne sais pas. Je sais que les chaîne de caractères c'est une chose dans ce genre : #^$#. Du coup, tu me fait un TODO dans routes.php pour faire ce que l'instruction demande?
+- **Réponse retenue (résumé)** : '#^/equipements/(\d+)$#'
+- **Réponse rejetée ou modifiée, avec la raison** : acceptée.
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** : Il fallait completer le trou. Je ne l'avait pas remarqué mais j'avais preque vrai.
+
+### Échange n° 3
+
 - **Partie / niveau** :
 - **Essai seul avant le prompt (durée, résultat)** :
 - **Prompt envoyé** :
@@ -113,8 +123,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
