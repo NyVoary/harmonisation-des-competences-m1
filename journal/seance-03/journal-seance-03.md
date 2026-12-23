@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 20:37 | 1 | Copie des code de 1.1 puis teste dans navigateur. COpie de code de 1.2 et changement de index.php. Modification de config et index. | Faire en sorte que la connexion soit ouverte qu'une seule fois par requête. | Modifier db.php et config.php et appeler les deux dans index.php |
-| 21:13 | 2 | | | |
+| 21:13 | 2 | 2.1 et 2.2 : completions des trous. 2.3 : suppression des codes 1.1 et ajout de nouveaux require. Ajout de 6 fonctions provisoires dans actions.php. Test dans navigateur. | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
