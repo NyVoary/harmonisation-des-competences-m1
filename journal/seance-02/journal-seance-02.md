@@ -341,9 +341,9 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : -
 - **Part du travail assistée par l'IA** (estimation en %) : 28%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+  1. Le `require` de `inc/db.php` et l'appel à `connecter()` sont répétés dans chaque page.
+  2. Les badges d'état sont écrits en dur dans `liste.php`, `detail.php` et `accueil.php`.
+  3. Le SQL et la validation du formulaire sont mélangés au HTML dans les pages.
 - **Question à poser en début de séance 3** : -
 
 ### Niveau perçu après la séance
