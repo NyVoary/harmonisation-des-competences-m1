@@ -53,7 +53,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : `...` ouvre la boite de la boite de `$action(...)`.
+> 404 indique que le lien est vraiment inexistant mais 405 permet de dire que ca existe mais sous un autre verbe.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
