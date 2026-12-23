@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 20:37 | 1 | | | |
+| 20:37 | 1 | Copie des code de 1.1 puis teste dans navigateur. COpie de code de 1.2 et changement de index.php. Modification de config et index. | Faire en sorte que la connexion soit ouverte qu'une seule fois par requête. | Modifier db.php et config.php et appeler les deux dans index.php |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -48,7 +48,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+> Réponse : Avant rien et après le / final est ignoré.
+> Parce qu'on a préciser que public est la racine par la commande php -S localhost:8000 -t public.
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
@@ -95,13 +96,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : J'ai fait les déclarartions des constantes et déplacé le db.php.
+- **Prompt envoyé** : On est à 1.3 de la partie 1 et je me demandais si "faire en sorte que la connexion ne soit ouverte qu'une seule fois par requête, quel que soit le nombre d'appels à connecter()" revient à mettre l'appel de cette fonction dans index.php ou non. Et si non, comment je dervait le faire?
+- **Réponse retenue (résumé)** : Il faut une variable static et charger config.php avant db.php. 
+- **Réponse rejetée ou modifiée, avec la raison** : acceptée.
+- **Vérification effectuée (documentation, test, relecture du code)** : -
+- **Apprentissage (une phrase, avec vos mots)** : On met les configurations dans config.php et dans index.php on appelle config avant db.php.
 
 ### Échange n° 2
 
