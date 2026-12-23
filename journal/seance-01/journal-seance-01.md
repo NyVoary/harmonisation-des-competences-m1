@@ -32,29 +32,32 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 17:09 | 1 | Copie du code de base de liste.html. Remplissage des "___". Ajout de 3 équipements. Test dans navigateur. Erreur 503 pour https://validator.w3.org/ donc, test pas encore passé (capture d'écran disponible dans journal\seance-01\captures\image.png) | A part l'erreur 503, rien de particulier | - |
+| 17:09 | 1 | Copie du code de base de `liste.html`. Remplissage des `___`. Ajout de 3 équipements. Test dans navigateur. Erreur 503 pour https://validator.w3.org/ donc, test pas encore passé (capture d'écran disponible dans `journal\seance-01\captures\image.png`) | A part l'erreur 503, rien de particulier | - |
 | 17:23 | 2 | Copie du squelette et remplissage des trous. Test dans navigateur. Test de la validation native. Et test de focus des champs à ramplir dans la formulaire. | - | - |
-| 17:42 | 3 | Copie des 2 boutd de code dans liste.html et dans formulaire.html. Suivi des instructions TODOs. | Compréhension du sujet. | Demande d'explication à IA. |
+| 17:42 | 3 | Copie des 2 boutd de code dans `liste.html` et dans `formulaire.html`. Suivi des instructions TODOs. | Compréhension du sujet. | Demande d'explication à IA. |
 | 18:29 | 4 | Navigation dans navigateur et modifications des dimensions en 360x1280px puis en 768x1280px. Captures d'écrans de liste.html et de formulaire.html | Incompréhension du sujet. | J'ai laissé comme tel parce que je ne savais plus où revenir à l'état d'origine pour les mobiles. |
-| 18:54 | 5 | Copie du liste.html et rajout d'un nouveau lien detail?html. Construction de la page en suivant l'image d'instruction. Test des liens dans le navigateur. | Faire le lien entre Emprunter et la page de formulaire. | J'ai repris le bouton "Voir" dans liste.html. |
-| 19:10 | 6 | Ajouter de :root dans style.css. Modification des classes des nav dans les 3 pages et test dans le navigateur. | - | - |
+| 18:54 | 5 | Copie du `liste.html` et rajout d'un nouveau lien `detail?html`. Construction de la page en suivant l'image d'instruction. Test des liens dans le navigateur. | Faire le lien entre Emprunter et la page de formulaire. | J'ai repris le bouton "Voir" dans `liste.html`. |
+| 19:10 | 6 | Ajouter de `:root` dans `style.css`. Modification des classes des `nav` dans les 3 pages et test dans le navigateur. | - | - |
 
 ### Questions posées par le TP
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
 > Réponse : `meta viewport` indique au navigateur mobile d'utiliser la largeur réelle de l'écran. Sans cette balise, le téléphone affiche la page comme sur un ordinateur, puis la réduit : tout devient minuscule.
+>
 > Réponse : Il faut `thead` et `tbody` pour bien faire la distinction entre les en-têtes et les corps des tableaux.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
 > Réponse : `id` est utilisé pour ce qui est côté navigateur et doit être unique tandis que `name` est utilisé pour ce qui est côté serveur comme clé de données et peut ne pas être unique.
+>
 > Réponse : C'est `name` qui servira à PHP.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
 > Réponse : Le navbar se replie à 768px.
-> Réponse : La classe qui commande le seuil : la classe md.
+>
+> Réponse : La classe qui commande le seuil : la classe `md`.
 
 ---
 
@@ -77,15 +80,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Partie / niveau** : partie 3, niveau 2
 - **Essai seul avant le prompt** : 5 min, j'ai fait les deux premières instructions mais le tableau est un peu ambigu pour moi. Alors j'ai demandéd un peu d'aide dans les explications.
 - **Prompt envoyé** : Je suis dans la partie 3, niveau 2. Je ne pense pas avoir très bien compris ce dont on attends de moi à l'issue de cette partie. Tu pourrais m'expliquer? J'ai fini de faire les deux premières indications mais je bloque à la lecture du tableau. Est-ce que tu pourrais m'iniquer par des commentaires où est-ce que je dois faire quoi exactement parce que je suis perdue.
-- **Réponse retenue** : Reprendre liste.html et formulaire.html pour les habiller avec les classes Bootstrap.
+- **Réponse retenue** : Reprendre `liste.html` et `formulaire.html` pour les habiller avec les classes Bootstrap.
 - **Réponse rejetée ou modifiée** : réponse acceptée.
 - **Vérification effectuée** : -
-- **Apprentissage** : 
+- **Apprentissage** :
 
 ### Échange n° 3
 
 - **Partie / niveau** : partie 6, niveau 3
-- **Essai seul avant le prompt** : 
+- **Essai seul avant le prompt** :
 - **Prompt envoyé** : On est à la partie 6, niveau 3. Est-ce que tu pourrais m'indiquer par des TODOs où mettre quoi dans les pages html et comment faire pour définir les couleurs dans style.css?
 - **Réponse retenue** :
 - **Réponse rejetée ou modifiée** :
@@ -105,7 +108,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ## 5. Défi de niveau 3 (si réalisé)
 
 - **Défi choisi** (A, B, C ou D) : B
-- **Démarche suivie** : redéfinir les couleurs de base dans :root dans seance-01\css\style.css. Trouver la convertion en rgb des deux couleurs. Remplacer "bg-dark" par "bg-primary" dans <nav>.
+- **Démarche suivie** : redéfinir les couleurs de base dans `:root` dans `seance-01\css\style.css`. Trouver la convertion en rgb des deux couleurs. Remplacer `bg-dark` par `bg-primary` dans `<nav>`.
 - **Résultat** (captures dans `journal/seance-01/captures/`) : la navigateur est passé de dark à bleu ITU et les badges des status sont passés à vert ITU.
 - **Limites constatées** : peu de contraste pour le visuel.
 
@@ -124,15 +127,15 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> thead : en-tête de tableau, tbody : corps de tableau, head : en-tête de page et main : corps de la page.
+> `thead` : en-tête de tableau, `tbody` : corps de tableau, `head` : en-tête de page et `main` : corps de la page.
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> for c'est pour assosier avec le name pour le côté serveur de la valeur renseigner dans le champ et id c'est pour l'id côté navigateur du champ.
+> `for` c'est pour assosier avec le `name` pour le côté serveur de la valeur renseigner dans le champ et `id` c'est pour l'`id` côté navigateur du champ.
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
->500px et 900px seront diviser par 6 lignes égales.
+> 500px et 900px seront diviser par 6 lignes égales.
 
 **4. Différence entre `container` et `container-fluid`**
 
@@ -140,7 +143,7 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> style.css est lu en premier avant les attributs Bootstrap par défaut.
+> `style.css` est lu en premier avant les attributs Bootstrap par défaut.
 
 **6. Intérêt et coût d'un framework CSS**
 
@@ -150,7 +153,7 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** : comment personnaliser une couleurs via le :root.
+- **Une notion maintenant claire** : comment personnaliser une couleurs via le `:root`.
 - **Une notion encore floue** : l'ordre des classes Bootstrap.
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : -
 - **Part du travail assistée par l'IA** (estimation en %) : 20%

@@ -31,26 +31,29 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 15:16 | 1 | Copie des codes pour schema.sql, db.php et init.php. Remplissage des trous. Execution de php init.php et ca a bien affiché les 4 équipements. Vérification de la création et de l'état de pret.sqlite en git. Deuxième test de php init.php. | - | - |
-| 15:38 | 2 | Copie des blocs de code dans liste.php. Boucle if pour l'affichage des badges. Correction de syntaxe. | L'ordre d'ouverture et de fermeture des caractères spéciaux qui caractérisent le mélange entre les codes HTML et la logique de PHP. | Demande de rectification à IA. |
-| 16:02 | 3 | Lecture des instructions. Délégations des tâches avec explications à IA et demande d'explications sur des notions flous. Relecture des réponses et test des résultats dans navigateur. | Le nombre d'équipements affichés que 2. Test de cas vide avec "novalidate" sur <form action="formulaire.php" method="post">. Test date de retour antérieur à la date de sortie. Test valide. | Comportement normal après vérification à la main en base en fonction des équipements disponibles. |
+| 15:16 | 1 | Copie des codes pour `schema.sql`, `db.php` et `init.php`. Remplissage des trous. Execution de `php init.php` et ca a bien affiché les 4 équipements. Vérification de la création et de l'état de `pret.sqlite` en git. Deuxième test de `php init.php`. | - | - |
+| 15:38 | 2 | Copie des blocs de code dans `liste.php`. Boucle if pour l'affichage des badges. Correction de syntaxe. | L'ordre d'ouverture et de fermeture des caractères spéciaux qui caractérisent le mélange entre les codes HTML et la logique de PHP. | Demande de rectification à IA. |
+| 16:02 | 3 | Lecture des instructions. Délégations des tâches avec explications à IA et demande d'explications sur des notions flous. Relecture des réponses et test des résultats dans navigateur. | Le nombre d'équipements affichés que 2. Test de cas vide avec `novalidate` sur `<form action="formulaire.php" method="post">`. Test date de retour antérieur à la date de sortie. Test valide. | Comportement normal après vérification à la main en base en fonction des équipements disponibles. |
 | 16:52 | 4 | Lecture des instructions et écriture de prompt. Lecture et copie de chaque bout de code dans les TODOs donnés. Suppression du lien de détail dans le navbar pour ne pas pointer vers une page avec erreur 404. Test en navigateur pour les trois status de disponibilité. | - | - |
-| 17:14 | 5 | Copier dans header.php et dans footer.php les codes communs aux pages existantes. Modifier les pages pour faire un include des ces deux fragements. | Mettre le titre de la page et le lien actif selon la page active. | Demander à IA de corriger ce que j'ai déjà fait. |
+| 17:14 | 5 | Copier dans `header.php` et dans `footer.php` les codes communs aux pages existantes. Modifier les pages pour faire un include des ces deux fragements. | Mettre le titre de la page et le lien actif selon la page active. | Demander à IA de corriger ce que j'ai déjà fait. |
 | 17:43 | 6 | Lecture instruction et demande d'aides dans les démarches. | - | - |
-| 18:29 | 7 | Nouvelle page accueil.php. Redirection dans index.php modifiée.  | - | - |
+| 18:29 | 7 | Nouvelle page `accueil.php`. Redirection dans `index.php` modifiée. | - | - |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse : Les deux executions donnent le même résultat carschema.sql DROP les tables avant de les recréer.
-> Réponse : `PDO::ERRMODE_EXCEPTION` renvoie une erreur visible et qu'on peut gérer avec try/catch.
-> Réponse : parce qu'on l'a mis dans .gitignore. Ca indique quels fichiers n'est pas suivie. 
+> Réponse : Les deux executions donnent le même résultat carschema.sql `DROP` les tables avant de les recréer.
+>
+> Réponse : `PDO::ERRMODE_EXCEPTION` renvoie une erreur visible et qu'on peut gérer avec `try/catch`.
+>
+> Réponse : parce qu'on l'a mis dans `.gitignore`. Ca indique quels fichiers n'est pas suivie.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse : <?= est un raccourci de <?php echo : même résultat mais longueur d'écriture différente.
-> Réponse : (int) force la valeur à être un nombre, ça évite d'injecter du code ou de casser l'attribut href.
+> Réponse : `<?=` est un raccourci de `<?php echo` : même résultat mais longueur d'écriture différente.
+>
+> Réponse : `(int)` force la valeur à être un nombre, ça évite d'injecter du code ou de casser l'attribut `href`.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
@@ -59,7 +62,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
 > Réponse : 32 lignes (header et footer).
-> Réponse : include dit d'injecter un fragement de code à un emplacement en particulier require fait appel à un code et ne démare que ci ce qu'on a importé est en état.
+>
+> Réponse : `include` dit d'injecter un fragement de code à un emplacement en particulier `require` fait appel à un code et ne démare que ci ce qu'on a importé est en état.
+>
 > Réponse : la sécutité des données.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
@@ -85,21 +90,23 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) : $sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";
-- **Recherche normale** (valeur saisie et résultat) : Valeur saisie (Cam) et résultat (1 ligne)
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : requête obtenue : SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference
-résultat affiché : 4 équipements
-explication : le ' ferme la chaîne puis OR ajoute du SQL
-- **Correction appliquée** (copiez la ligne de code) : SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference'
+- **Requête avec concaténation** (copiez la ligne de code) : `$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";`
+- **Recherche normale** (valeur saisie et résultat) : Valeur saisie (`Cam`) et résultat (1 ligne)
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+  - requête obtenue : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`
+  - résultat affiché : 4 équipements
+  - explication : le `'` ferme la chaîne puis `OR` ajoute du SQL
+- **Correction appliquée** (copiez la ligne de code) : `SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference'`
 - **Résultat après correction** : 0 ligne (la requête préparée fonctionne)
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** : <?= $pret['emprunteur'] ?>
-- **Valeur enregistrée** : <script>alert('XSS')</script>
+- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?>`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
 - **Comportement observé dans la page** : une fenêtre s'ouvre et dans la page de détail, il n'y a pas de nom affiché.
-- **Explication** : Le navigateur lit <script>alert('XSS')</script> comme une balise et pas comme du texte. 
-- **Correction appliquée et résultat** : e() convertit < et > en &lt; et &gt;. Le texte s'affiche.
+- **Explication** : Le navigateur lit `<script>alert('XSS')</script>` comme une balise et pas comme du texte.
+- **Correction appliquée et résultat** : `e()` convertit `<` et `>` en `&lt;` et `&gt;`. Le texte s'affiche.
+
 ---
 
 ## 5. Journal IA
@@ -109,106 +116,129 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 1
 
 - **Partie / niveau** : partie 1, niveau 1
-- **Essai seul avant le prompt** (durée, résultat) : J'ai répondu à la question 1 avec : "> Réponse : Je n'ai trouvé aucun comportement en particulier qui diffère le deuxieme du premier execution. 
-> Réponse : `PDO::ERRMODE_EXCEPTION` traite les erreurs comme une exception et les font remonter.
-> Réponse : parce qu'on l'a mis dans .gitignore. Ca indique quels fichiers n'est pas suivie. " mais je ne suis pas sûre.
-- **Prompt envoyé** :Je viens de répondre à la question de la partie 1 pour la séance 2 mais je ne suis pas sûre de mes réponses. Notamment sur le rôle de `PDO::ERRMODE_EXCEPTION`. Est-ce que tu peux regarder mes réponses et me corriger si j'ai mal compris?
-- **Réponse retenue** (résumé) : Je me suis rendue compte des deux premières lignes de schema.sql. Ca DROP les tables à chaque fois que init.php est relancé. En particulier, `PDO::ERRMODE_EXCEPTION` donne un message clair lors d'un echec de requête. 
+- **Essai seul avant le prompt** (durée, résultat) : J'ai répondu à la question 1 avec :
+
+  > Réponse : Je n'ai trouvé aucun comportement en particulier qui diffère le deuxieme du premier execution.
+  >
+  > Réponse : `PDO::ERRMODE_EXCEPTION` traite les erreurs comme une exception et les font remonter.
+  >
+  > Réponse : parce qu'on l'a mis dans `.gitignore`. Ca indique quels fichiers n'est pas suivie.
+
+  mais je ne suis pas sûre.
+- **Prompt envoyé** : Je viens de répondre à la question de la partie 1 pour la séance 2 mais je ne suis pas sûre de mes réponses. Notamment sur le rôle de `PDO::ERRMODE_EXCEPTION`. Est-ce que tu peux regarder mes réponses et me corriger si j'ai mal compris?
+- **Réponse retenue** (résumé) : Je me suis rendue compte des deux premières lignes de schema.sql. Ca DROP les tables à chaque fois que init.php est relancé. En particulier, `PDO::ERRMODE_EXCEPTION` donne un message clair lors d'un echec de requête.
 - **Réponse rejetée ou modifiée**, avec la raison : modfifiée, trop long à retenir et à expliquer.
 - **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : -
-- **Apprentissage** (une phrase, avec vos mots) : Les deux executions donnent le même résultat carschema.sql DROP les tables avant de les recréer. `PDO::ERRMODE_EXCEPTION` renvoie une erreur visible et qu'on peut gérer avec try/catch. 
+- **Apprentissage** (une phrase, avec vos mots) : Les deux executions donnent le même résultat carschema.sql DROP les tables avant de les recréer. `PDO::ERRMODE_EXCEPTION` renvoie une erreur visible et qu'on peut gérer avec try/catch.
 
 ### Échange n° 2
 
-- **Partie / niveau** :partie 2, niveau 1
+- **Partie / niveau** : partie 2, niveau 1
 - **Essai seul avant le prompt** :
-      <tbody>
-        <?php foreach ($equipements as $eq): ?>
-          <tr>
-            <td><?= e($eq['reference']) ?></td>
-            <td><?= e($eq['designation']) ?></td>
-            <td><?= if (e($eq['etat']) === 'Disponible') { 
-          <span class="badge text-bg-success">Disponible</span>
-              echo 'Disponible'; 
-              } else if (e($eq['etat']) === 'Prêté') { 
-                <span class="badge text-bg-warning">En prêt</span>
-                echo 'Indisponible'; 
-                } else if (e($eq['etat']) === 'En panne') { 
-                <span class="badge text-bg-danger">En panne</span>
-                echo 'Indisponible'; 
-                } ?></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
-          </tr>
-        <?php endforeach; ?>
-      </tbody>
-- **Prompt envoyé** : S'il te plait, je suis perdue avec l'ordre des caractères dans @seance-02/liste.php . Je sais que la logique est de faire un boucle if et d'afficher les badges en fonction de l'état de disponibilité du produit. Mais je coince avec le syntaxe, tu corriges s'il te plait? 
-- **Réponse retenue** : 
-      <tbody>
-        <?php foreach ($equipements as $eq): ?>
-          <tr>
-            <td><?= e($eq['reference']) ?></td>
-            <td><?= e($eq['designation']) ?></td>
-            <td>
-              <?php if ($eq['etat'] === 'Disponible') { ?>
-                <span class="badge text-bg-success">Disponible</span>
-              <?php } elseif ($eq['etat'] === 'Prêté') { ?>
-                <span class="badge text-bg-warning">En prêt</span>
-              <?php } elseif ($eq['etat'] === 'En panne') { ?>
-                <span class="badge text-bg-danger">En panne</span>
-              <?php } ?>
-            </td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
-          </tr>
-        <?php endforeach; ?>
-      </tbody>
+
+  ```php
+  <tbody>
+    <?php foreach ($equipements as $eq): ?>
+      <tr>
+        <td><?= e($eq['reference']) ?></td>
+        <td><?= e($eq['designation']) ?></td>
+        <td><?= if (e($eq['etat']) === 'Disponible') {
+      <span class="badge text-bg-success">Disponible</span>
+          echo 'Disponible';
+          } else if (e($eq['etat']) === 'Prêté') {
+            <span class="badge text-bg-warning">En prêt</span>
+            echo 'Indisponible';
+            } else if (e($eq['etat']) === 'En panne') {
+            <span class="badge text-bg-danger">En panne</span>
+            echo 'Indisponible';
+            } ?></td>
+        <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+      </tr>
+    <?php endforeach; ?>
+  </tbody>
+  ```
+- **Prompt envoyé** : S'il te plait, je suis perdue avec l'ordre des caractères dans @seance-02/liste.php . Je sais que la logique est de faire un boucle if et d'afficher les badges en fonction de l'état de disponibilité du produit. Mais je coince avec le syntaxe, tu corriges s'il te plait?
+- **Réponse retenue** :
+
+  ```php
+  <tbody>
+    <?php foreach ($equipements as $eq): ?>
+      <tr>
+        <td><?= e($eq['reference']) ?></td>
+        <td><?= e($eq['designation']) ?></td>
+        <td>
+          <?php if ($eq['etat'] === 'Disponible') { ?>
+            <span class="badge text-bg-success">Disponible</span>
+          <?php } elseif ($eq['etat'] === 'Prêté') { ?>
+            <span class="badge text-bg-warning">En prêt</span>
+          <?php } elseif ($eq['etat'] === 'En panne') { ?>
+            <span class="badge text-bg-danger">En panne</span>
+          <?php } ?>
+        </td>
+        <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+      </tr>
+    <?php endforeach; ?>
+  </tbody>
+  ```
 - **Réponse rejetée ou modifiée** : relue et acceptée.
 - **Vérification effectuée** : -
-- **Apprentissage** : on utilise la syntaxe avec deux-points pour les boucles dans un fichier HTML et PHP. Le HTML se trouve entre les lignes de PHP. Pour comparer, on utilise directement $eq['etat'].
+- **Apprentissage** : on utilise la syntaxe avec deux-points pour les boucles dans un fichier HTML et PHP. Le HTML se trouve entre les lignes de PHP. Pour comparer, on utilise directement `$eq['etat']`.
 
 ### Échange n° 3
 
 - **Partie / niveau** : partie 2, niveau 1
-- **Essai seul avant le prompt** :> Réponse : <?= sert à afficher une valeur et <?php echo aussi. Aucune différence entre les deux.
-> Réponse : Pour bien être sûr que le format de l'id soit en entier et non une chaîne de caractère.
-- **Prompt envoyé** : Je viens de répondre aux questions de la partie 2, j'ai tout juste ou tu trouves que j'ai mal compris une notion? 
-- **Réponse retenue** : <?= est un raccourci de <?php echo : même résultat mais longueur d'écriture différente. (int) force la valeur à être un nombre, ça évite d'injecter du code ou de casser l'attribut href.
+- **Essai seul avant le prompt** :
+
+  > Réponse : `<?=` sert à afficher une valeur et `<?php echo` aussi. Aucune différence entre les deux.
+  >
+  > Réponse : Pour bien être sûr que le format de l'id soit en entier et non une chaîne de caractère.
+- **Prompt envoyé** : Je viens de répondre aux questions de la partie 2, j'ai tout juste ou tu trouves que j'ai mal compris une notion?
+- **Réponse retenue** : `<?=` est un raccourci de `<?php echo` : même résultat mais longueur d'écriture différente. `(int)` force la valeur à être un nombre, ça évite d'injecter du code ou de casser l'attribut `href`.
 - **Réponse rejetée ou modifiée** : acceptée.
 - **Vérification effectuée** : -
-- **Apprentissage** : <?= ... ?> n'a pas besoin de point-virgule, mais il n'accepte qu'une expression à afficher. Un (int) garantit que ce qui est écrit dans l'URL est uniquement un nombre. 
+- **Apprentissage** : `<?= ... ?>` n'a pas besoin de point-virgule, mais il n'accepte qu'une expression à afficher. Un `(int)` garantit que ce qui est écrit dans l'URL est uniquement un nombre.
 
 ### Échange n° 4
 
 - **Partie / niveau** : partie 3, niveau 2
 - **Essai seul avant le prompt** : lecture du cahier de charge.
-- **Prompt envoyé** : Je suis à la partie 3. J'ai lu les directives et tout me semble assez clair. Niveau logique, je comprends ce qu'on doit avoir dans la page formulaire.php, mais je suis bloquée au niveau de la syntaxe. Du coup, je te demande de me mettre en commentaire les lignes exactes des TODOs de ce que je dois écrire. Mais voici ce qu'on doit faire en gros : 
-- éditer index.php pour faire communiquer les pages entre elles. On choisira liste.php comme point d'entrée. 
-- éditer formulaire.php pour avoir les options des équipements par un GET venant de la base et sur le bouton submit on fera un POST pour envoyer notre requête.
-- le format formulaire.php?equipement=$id pré-sélectionne l'équipement de cet id dans la liste déroulante.
-- pour que la soumission soit valide, il faut que le nom, l'email, les deux dates et la disponibilité de l'équipement soient tous contrôlés. 
-- éditer le bouton submit pour qu'en cas de succès, on soit redirigé vers la page liste.php. En cas d'erreur, on reste sur la même page, mais avec des erreurs bien explicites et les valeurs saisies retenues.
+- **Prompt envoyé** :
 
-"Requêtes SQL préparées pour toute valeur venant du formulaire" : je sais qu'il faut faire une requête SQL préparée mais je ne suis pas sûre d'avoir compris la condition. 
-Par contre, je n'ai pas très bien compris ce que "Tout affichage de valeur saisie est échappé" veut dire. Tu peux me l'expliquer et me donner le TODO aussi? 
-
-Mais si tu trouves que j'ai mal compris certains points, tu peux m'avertir pour qu'on puisse en discuter avant que tu ne fasses des modifications?
-- **Réponse retenue** : "Requêtes SQL préparées pour toute valeur venant du formulaire" : aucune valeur qui vient de l'utilisateur ne doit être collée dans le texte SQL. "Tout affichage de valeur saisie est échappé" :  chaque fois qu'on réaffiche dans la page un texte tapé par l'utilisateur, on le passes par e().
+  > Je suis à la partie 3. J'ai lu les directives et tout me semble assez clair. Niveau logique, je comprends ce qu'on doit avoir dans la page formulaire.php, mais je suis bloquée au niveau de la syntaxe. Du coup, je te demande de me mettre en commentaire les lignes exactes des TODOs de ce que je dois écrire. Mais voici ce qu'on doit faire en gros :
+  >
+  > - éditer index.php pour faire communiquer les pages entre elles. On choisira liste.php comme point d'entrée.
+  > - éditer formulaire.php pour avoir les options des équipements par un GET venant de la base et sur le bouton submit on fera un POST pour envoyer notre requête.
+  > - le format formulaire.php?equipement=$id pré-sélectionne l'équipement de cet id dans la liste déroulante.
+  > - pour que la soumission soit valide, il faut que le nom, l'email, les deux dates et la disponibilité de l'équipement soient tous contrôlés.
+  > - éditer le bouton submit pour qu'en cas de succès, on soit redirigé vers la page liste.php. En cas d'erreur, on reste sur la même page, mais avec des erreurs bien explicites et les valeurs saisies retenues.
+  >
+  > "Requêtes SQL préparées pour toute valeur venant du formulaire" : je sais qu'il faut faire une requête SQL préparée mais je ne suis pas sûre d'avoir compris la condition.
+  >
+  > Par contre, je n'ai pas très bien compris ce que "Tout affichage de valeur saisie est échappé" veut dire. Tu peux me l'expliquer et me donner le TODO aussi?
+  >
+  > Mais si tu trouves que j'ai mal compris certains points, tu peux m'avertir pour qu'on puisse en discuter avant que tu ne fasses des modifications?
+- **Réponse retenue** : "Requêtes SQL préparées pour toute valeur venant du formulaire" : aucune valeur qui vient de l'utilisateur ne doit être collée dans le texte SQL. "Tout affichage de valeur saisie est échappé" :  chaque fois qu'on réaffiche dans la page un texte tapé par l'utilisateur, on le passes par `e()`.
 - **Réponse rejetée ou modifiée** : acceptée.
 - **Vérification effectuée** : -
-- **Apprentissage** : Les options viennent d'une requête SQL SELECT sur la base. De plus, seuls les équipements à l'état « Disponible » doivent apparaître. Quand on ouvre une page, le navigateur fait une requête GET et PHP affiche.
+- **Apprentissage** : Les options viennent d'une requête SQL `SELECT` sur la base. De plus, seuls les équipements à l'état « Disponible » doivent apparaître. Quand on ouvre une page, le navigateur fait une requête GET et PHP affiche.
 
 ### Échange n° 5
 
 - **Partie / niveau** : partie 4, niveau 2
 - **Essai seul avant le prompt** : Lecture des instructions.
-- **Prompt envoyé** : On est maintenant à la partie 4. On va travailler comme avant : je te donne les instructions sur ce qu'on doit faire logiquement et tu me donnes les TODOs sur les lignes concernées. Si j'ai mal compris une instruction dans le cahier, on en discute avant que tu ne fasses des modifications. 
-Voici ce qu'on va faire donc : 
-- On travaille dans detail.php.
-- Le format de l'URL est detail.php?id=$id et on est redirigé vers la page de détail de l'équipement qui correspond à cet id. 
-- On reprend exactement le format actuel de ce qui existe, sauf que les données viennent de la base et ne sont pas statiques. 
-- Si l'id renseigné dans l'URL est inexistant dans notre base ou invalide (le format par exemple ou le type), ça renvoie une erreur 404.
-- On fait une boucle if pour checker la disponibilité de l'équipement de l'id en particulier en base. Si c'est disponible, le bouton Emprunter est visible. Dans le cas contraire, les détails s'affichent mais pas le bouton.
-- Même contrainte que la partie précédente : Requête préparée, affichage échappé. Pour ce dernier cas, pour que je sois bien sûre d'avoir bien compris, tu pourrais me le réexpliquer et me dire à quel TODO ça se rapporte ? 
-- Quand le bouton "Emprunter" est disponible, si on clique dessus, on est rediriger vers formulaire.php?equipement=$id.
+- **Prompt envoyé** :
+
+  > On est maintenant à la partie 4. On va travailler comme avant : je te donne les instructions sur ce qu'on doit faire logiquement et tu me donnes les TODOs sur les lignes concernées. Si j'ai mal compris une instruction dans le cahier, on en discute avant que tu ne fasses des modifications.
+  >
+  > Voici ce qu'on va faire donc :
+  >
+  > - On travaille dans detail.php.
+  > - Le format de l'URL est detail.php?id=$id et on est redirigé vers la page de détail de l'équipement qui correspond à cet id.
+  > - On reprend exactement le format actuel de ce qui existe, sauf que les données viennent de la base et ne sont pas statiques.
+  > - Si l'id renseigné dans l'URL est inexistant dans notre base ou invalide (le format par exemple ou le type), ça renvoie une erreur 404.
+  > - On fait une boucle if pour checker la disponibilité de l'équipement de l'id en particulier en base. Si c'est disponible, le bouton Emprunter est visible. Dans le cas contraire, les détails s'affichent mais pas le bouton.
+  > - Même contrainte que la partie précédente : Requête préparée, affichage échappé. Pour ce dernier cas, pour que je sois bien sûre d'avoir bien compris, tu pourrais me le réexpliquer et me dire à quel TODO ça se rapporte ?
+  > - Quand le bouton "Emprunter" est disponible, si on clique dessus, on est rediriger vers formulaire.php?equipement=$id.
 - **Réponse retenue** :
 - **Réponse rejetée ou modifiée** : acceptée.
 - **Vérification effectuée** : -
@@ -228,10 +258,14 @@ Voici ce qu'on va faire donc :
 
 - **Partie / niveau** : partie 6, niveau 2
 - **Essai seul avant le prompt** : lecture instruction.
-- **Prompt envoyé** : Nous sommes à la partie 6, expérience A. Nous allons toujours travailler comme avant. Voici ce qui est attendu : 
-- Modifier la page liste.php pour avoir un champ de recherche. On peut y rechercher le nom de l'équipement. La requête est GET et l'URL est liste.php?q=…
-- Faire une requête SQL avec une contrainte LIKE, si je ne me trompe, pour pouvoir comparer ce qui est dans l'URL avec ce qui se trouve en base. 
-Je ne suis pas sûre d'avoir compris la 3e instruction.
+- **Prompt envoyé** :
+
+  > Nous sommes à la partie 6, expérience A. Nous allons toujours travailler comme avant. Voici ce qui est attendu :
+  >
+  > - Modifier la page liste.php pour avoir un champ de recherche. On peut y rechercher le nom de l'équipement. La requête est GET et l'URL est liste.php?q=…
+  > - Faire une requête SQL avec une contrainte LIKE, si je ne me trompe, pour pouvoir comparer ce qui est dans l'URL avec ce qui se trouve en base.
+  >
+  > Je ne suis pas sûre d'avoir compris la 3e instruction.
 - **Réponse retenue** :
 - **Réponse rejetée ou modifiée** : acceptée.
 - **Vérification effectuée** : -
@@ -241,9 +275,12 @@ Je ne suis pas sûre d'avoir compris la 3e instruction.
 
 - **Partie / niveau** : partie 7, niveau 3
 - **Essai seul avant le prompt** : essaie de faire la requêtes.
-- **Prompt envoyé** : On va faire le défi  4 dans la partie 7. Tu me donnes le TODO?
-La requete est de selectionner les nombres des équipement regroupé par status. C'est un SELECT nom, COUNT(*) FROM equipements GROUP BY status, je crois.
-- **Réponse retenue** : SELECT etat, COUNT(*) AS nb FROM equipements GROUP BY etat
+- **Prompt envoyé** :
+
+  > On va faire le défi  4 dans la partie 7. Tu me donnes le TODO?
+  >
+  > La requete est de selectionner les nombres des équipement regroupé par status. C'est un SELECT nom, COUNT(*) FROM equipements GROUP BY status, je crois.
+- **Réponse retenue** : `SELECT etat, COUNT(*) AS nb FROM equipements GROUP BY etat`
 - **Réponse rejetée ou modifiée** : acceptée.
 - **Vérification effectuée** : -
 - **Apprentissage** : -
@@ -289,22 +326,22 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **5. Différence entre `include` et `require`**
 
-> include injecte un fragement de code et tout fonctionne même si le bout de code a des défauts. require est plus strict et fait planter une page s'il y a erreur.
+> `include` injecte un fragement de code et tout fonctionne même si le bout de code a des défauts. `require` est plus strict et fait planter une page s'il y a erreur.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+>
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** : 
+- **Une notion maintenant claire** :
 - **Une notion encore floue** : échappement XSS et requêtes préparées
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : -
 - **Part du travail assistée par l'IA** (estimation en %) : 28%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1. 
+  1.
   2.
   3.
 - **Question à poser en début de séance 3** : -
