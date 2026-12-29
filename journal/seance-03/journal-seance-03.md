@@ -42,7 +42,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 11:13 | 3 | Déplacer dans helpers la fonction e() qui était dans db.php. Ajout de classe_etat() dans helpers.php. Déplacer la fonction erreur() dans helpers.php.Copie des header.php et de footer.php dans layout.php. Page d'erreur dans erreur.php. Ecrire les fonctions dans actions.php. Migration des gabarits liste.php, detail.php et formulaire.php . Écriture de action_enregistrer() et action_retour(). Modification de init.php. Suppression de inc/. Test des six routes. |  |  |
 | 14:14 | 4 | Test des 9 requêtes dans le navigateur sauf pour curl.exe -I -X POST http://localhost:8000/equipements et pour  | | |
 | 14:29 | 5 | Expérience sur une copie du projet : base déplacée dans public/ avec DB_FILE modifié, puis remise dans data/. Test de quatre adresses avec curl. | | |
-| | 6 | | | |
+| 14:40 | 6 | Ajout des routes `/liste.php` et `/detail.php` dans routes.php. Test avec curl. | | |
 
 ### Questions posées par le TP
 
@@ -145,6 +145,19 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : Test de 2 requêtes avec curl.
 - **Apprentissage (une phrase, avec vos mots)** : `-i` affiche la réponse complète, `-I` affiche seulement les en-têtes, et `-X` choisit la méthode de la requête, par exemple `-X POST`.
 
+### Échange n° 5
+
+- **Partie / niveau** : partie 6, niveau 3
+- **Essai seul avant le prompt (durée, résultat)** : aucun.
+- **Prompt envoyé** : On est à la partie 6. Je choisi de faire le défi D. Est-ce que tu pourrais me donner la TODO list de ce que je dois faire dans l'ordre? Je sais que dans routes, on va rajouter les deux anciennes routes et faire une fonstion d'action de chaque dans actioins.php. Mais concrètement, comment faire?
+- **Réponse retenue (résumé)** :
+-  1) `rediriger()` reçoit un paramètre `$code`, 302 par défaut, et le passe à `header()` 
+-  2) deux routes GET `/liste.php` et `/detail.php` dans `routes.php` 
+-  3) deux actions : l'une lit `q` et redirige en 301 vers `/equipements`, l'autre vérifie `id` avec `filter_var` (404 si invalide) et redirige en 301 vers `/equipements/{id}` .
+- **Réponse rejetée ou modifiée, avec la raison** : -
+- **Vérification effectuée (documentation, test, relecture du code)** : Test des redirections.
+- **Apprentissage (une phrase, avec vos mots)** :
+
 ---
 
 ## 6. Erreurs et corrections
@@ -161,10 +174,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : D
+- **Démarche suivie** : J'ai ajouté deux routes dans `routes.php` pour `/liste.php` et `/detail.php`.
+- **Résultat** : `/liste.php` répond 301 vers `/equipements`. `/liste.php?q=Cam` répond 301 vers `/equipements?q=Cam`. `/detail.php?id=3` répond 301 vers `/equipements/3`. `/detail.php?id=abc`, `/detail.php` et `/detail.php?id=0` répondent 404. `POST /liste.php` répond 405.
+- **Limites constatées** : `formulaire.php` et `retour.php` ne sont pas redirigés.
 
 ---
 

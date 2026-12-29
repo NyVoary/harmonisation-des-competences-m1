@@ -6,4 +6,6 @@ return [
     ['GET',  '#^/prets/nouveau$#',          'action_formulaire'],
     ['POST', '#^/prets/nouveau$#',          'action_enregistrer'],
     ['POST', '#^/prets/(\d+)/retour$#',     'action_retour'],
+    ['GET',  '#^/liste\.php$#',             'action_ancienne_liste'],
+    ['GET',  '#^/detail\.php$#',            'action_ancien_detail'],
 ];

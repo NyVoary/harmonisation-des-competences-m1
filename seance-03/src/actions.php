@@ -154,3 +154,21 @@ function action_retour(int $id): void {
 
     rediriger('/equipements/' . $pret['equipement_id']);
 }
+
+function action_ancienne_liste(): void
+{
+    $q = trim($_GET['q'] ?? '');
+    $suite = $q === '' ? '' : '?' . http_build_query(['q' => $q]);
+
+    rediriger('/equipements' . $suite, 301);
+}
+
+function action_ancien_detail(): void
+{
+    $id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT);
+    if ($id === false || $id < 1) {
+        erreur(404, 'Page introuvable.');
+    }
+
+    rediriger('/equipements/' . $id, 301);
+}

@@ -29,8 +29,8 @@ function vue(string $gabarit, array $donnees = [], string $titre = ''): void {
     require RACINE . 'templates/layout.php';
 }
 
-function rediriger(string $chemin): void {
-    header('Location: ' . url($chemin));
+function rediriger(string $chemin, int $code = 302): void {
+    header('Location: ' . url($chemin), true, $code);
     exit;
 }
 
