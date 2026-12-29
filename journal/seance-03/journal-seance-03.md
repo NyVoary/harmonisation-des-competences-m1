@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 20:37 | 1 | Copie des code de 1.1 puis teste dans navigateur. COpie de code de 1.2 et changement de index.php. Modification de config et index. | Faire en sorte que la connexion soit ouverte qu'une seule fois par requête. | Modifier db.php et config.php et appeler les deux dans index.php |
 | 21:13 | 2 | 2.1 et 2.2 : completions des trous. 2.3 : suppression des codes 1.1 et ajout de nouveaux require. Ajout de 6 fonctions provisoires dans actions.php. Test dans navigateur. | | |
 | 11:13 | 3 | Déplacer dans helpers la fonction e() qui était dans db.php. Ajout de classe_etat() dans helpers.php. Déplacer la fonction erreur() dans helpers.php.Copie des header.php et de footer.php dans layout.php. Page d'erreur dans erreur.php. Ecrire les fonctions dans actions.php. Migration des gabarits liste.php, detail.php et formulaire.php . Écriture de action_enregistrer() et action_retour(). Modification de init.php. Suppression de inc/. Test des six routes. |  |  |
-| | 4 | | | |
+| 14:14 | 4 | Test des 9 requêtes dans le navigateur sauf pour curl.exe -I -X POST http://localhost:8000/equipements et pour  | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -72,15 +72,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200, le tableau de bord. | Oui. |
+| `GET /equipements/` | 200, la même page que `/equipements`. | Oui : `rtrim` retire la barre finale avant la comparaison avec les routes. |
+| `GET /equipements/3?q=x` | 200, la fiche de l'équipement 3. | Oui : le chemin est isolé avec `parse_url`, donc `?q=x` n'empêche pas la route de correspondre. |
+| `GET /equipements/999` | 404, « Équipement introuvable. » dans la mise en page. | Oui : le motif accepte 999, mais l'action ne trouve rien en base. |
+| `GET /equipements/abc` | 404, « Page introuvable. ». | Oui : `\d+` refuse `abc`, donc aucune route ne correspond. |
+| `POST /equipements` | 405, « Méthode non autorisée pour cette adresse. ». | Oui : l'adresse existe, mais seulement en GET. |
+| `GET /prets/3/retour` | 405, « Méthode non autorisée pour cette adresse. ». | Oui : cette route n'existe qu'en POST. |
+| `POST /prets/3/retour` (prêt déjà rendu) | 409, « Ce prêt est déjà rendu. », testé sur le prêt 1 qui est rendu dès l'initialisation. Sur le prêt 3, qui est en cours, la première requête donne 302 vers `/equipements/2`. | Oui : sans cette vérification, l'équipement serait remis à « Disponible » même s'il est prêté à quelqu'un d'autre. |
+| `GET /index.php` | 404, « Page introuvable. ». | Oui : l'adresse publique de l'application est `/`, et `/index.php` n'est pas dans la table des routes. |
 
 ---
 
@@ -134,6 +134,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** : acceptée
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 4
+
+- **Partie / niveau** : partie 4, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : aucun.
+- **Prompt envoyé** : Comment on fait des test POST avec curl ?
+- **Réponse retenue (résumé)** : Pour tester un POST avec curl : `curl.exe -i -X POST http://localhost:8000/equipements`. Dans PowerShell, il faut écrire `curl.exe` et pas `curl`.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune.
+- **Vérification effectuée (documentation, test, relecture du code)** : Test de 2 requêtes avec curl.
+- **Apprentissage (une phrase, avec vos mots)** : `-i` affiche la réponse complète, `-I` affiche seulement les en-têtes, et `-X` choisit la méthode de la requête, par exemple `-X POST`.
 
 ---
 
