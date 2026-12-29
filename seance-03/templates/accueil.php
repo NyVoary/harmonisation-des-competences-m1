@@ -1,16 +1,5 @@
 <?php
-require __DIR__ . '/inc/db.php';
-$pdo = connecter();
-
-$lignes = $pdo->query('SELECT etat, COUNT(*) AS nb FROM equipements GROUP BY etat')->fetchAll();
-
-$compteurs = ['Disponible' => 0, 'Prêté' => 0, 'En panne' => 0];
-foreach ($lignes as $ligne) {
-    $compteurs[$ligne['etat']] = (int) $ligne['nb'];
-}
-
-$page = 'accueil';
-include 'inc/header.php';
+$compteurs = $compteurs ?? ['Disponible' => 0, 'Prêté' => 0, 'En panne' => 0];
 ?>
 
 <main class="container my-4">
@@ -44,4 +33,3 @@ include 'inc/header.php';
   </div>
 </main>
 
-<?php include 'inc/footer.php'; ?>

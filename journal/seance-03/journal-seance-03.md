@@ -39,7 +39,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | 20:37 | 1 | Copie des code de 1.1 puis teste dans navigateur. COpie de code de 1.2 et changement de index.php. Modification de config et index. | Faire en sorte que la connexion soit ouverte qu'une seule fois par requête. | Modifier db.php et config.php et appeler les deux dans index.php |
 | 21:13 | 2 | 2.1 et 2.2 : completions des trous. 2.3 : suppression des codes 1.1 et ajout de nouveaux require. Ajout de 6 fonctions provisoires dans actions.php. Test dans navigateur. | | |
-| | 3 | | | |
+| 11:13 | 3 | Déplacer dans helpers la fonction e() qui était dans db.php. Ajout de classe_etat() dans helpers.php. Déplacer la fonction erreur() dans helpers.php.Copie des header.php et de footer.php dans layout.php. Page d'erreur dans erreur.php. Ecrire les fonctions dans actions.php. Migration des gabarits liste.php, detail.php et formulaire.php . Écriture de action_enregistrer() et action_retour(). Modification de init.php. Suppression de inc/. Test des six routes. |  |  |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -59,7 +59,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Un seul, public/index.php. Les autres fichiers PHP sont en dehors de public/, donc le serveur ne les sert pas directement.
+> Réponse : Chaque ancienne page contenait la connexion à la base, le header.php et le footer.php, la navigation avec le lien actif, et les badges d'état.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -118,11 +119,19 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 3
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : j'ai fait : classe_etat(string $etat): string
+{
+    return match ($etat) {
+        'Disponible' => 'text-bg-success',
+        'Prêté' => 'text-bg-warning',
+        'En panne' => 'text-bg-danger',
+        default => 'text-bg-secondary',
+    };
+}
+- **Prompt envoyé** : Je passe à la partie 3, je suis dans helpers.php et je devrais faire la classe classe_etat() mais je ne suis pas sûre du syntaxe, est-ce que tu peux vérifier et me suggérer des corrections?
+- **Réponse retenue (résumé)** : il faut déclarer la fonction function classe_etat(string $etat): string
+- **Réponse rejetée ou modifiée, avec la raison** : acceptée
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
 
@@ -134,6 +143,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
+| `PHP Parse error: syntax error, unexpected variable "$etat", expecting ")"` (src/helpers.php, ligne 13) | J'avais oublié le mot `function` devant classe_etat(). | Écrire `function classe_etat(string $etat): string`. | Lancer `php -l` sur le fichier après chaque modification. |
+| `PHP Parse error: syntax error, unexpected identifier "href", expecting "," or ";"` (templates/layout.php, ligne 28) | Le lien « Équipements » mélangeait l'ancien code et le nouveau. | Refaire le lien sur le modèle du lien « Accueil ». | Corriger une ligne à la fois, puis relancer `php -l`. |
 | | | | |
 
 ---

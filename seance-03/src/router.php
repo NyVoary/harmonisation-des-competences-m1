@@ -1,13 +1,5 @@
 <?php
-function erreur(int $code, string $message): void
-{
-    http_response_code($code);
-    echo $message;
-    exit;
-}
-
-function repartir(string $methode, string $chemin, array $routes): void
-{
+function repartir(string $methode, string $chemin, array $routes): void {
     $chemin_connu = false;
 
     foreach ($routes as [$methode_route, $motif, $action]) {

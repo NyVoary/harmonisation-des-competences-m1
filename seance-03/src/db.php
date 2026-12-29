@@ -1,7 +1,5 @@
 <?php
-
-function connecter(): PDO
-{
+function connecter(): PDO {
     static $pdo = null;
     if ($pdo === null) {
         $pdo = new PDO('sqlite:' . DB_FILE);
@@ -10,10 +8,4 @@ function connecter(): PDO
         $pdo->exec('PRAGMA foreign_keys = ON');
     }
     return $pdo;
-}
-
-// Échappe un texte avant affichage dans une page HTML
-function e(?string $texte): string
-{
-    return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
