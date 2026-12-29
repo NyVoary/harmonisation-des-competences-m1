@@ -34,7 +34,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 15:57 | 1 | Copie des extraits de code dans Database.php et dans Equipement.php. | Type de retour tableau associatif. | Boucle foreach. |
-| | 2 | | | |
+| 16:48 | 2 | Remplissage des deux trous de app/autoload.php et det public/index/php. Script d'essaie et test. | init.php plantait parce qu'il chargeait encore src/config.php. | charger config/config.php et le chargeur, puis utiliser Database::connexion(). |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,7 +50,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle la fonction du chargeur quand il rencontre une classe inconnue.
+> Réponse : La règle de recherche du fichier ne va pas trouver le fichier si les deux noms ne se correspondent pas. Comme le fichier n'est pas trouvé, is_file est faux, rien n'est chargé, et PHP s'arrête avec une erreur du type « Class not found ».
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
