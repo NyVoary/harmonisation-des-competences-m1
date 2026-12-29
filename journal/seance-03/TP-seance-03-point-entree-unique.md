@@ -298,16 +298,16 @@ Répondez par écrit dans le journal, de mémoire :
 
 ## 5. Critères de validation
 
-- [ ] `php init.php` recrée la base, `php -S localhost:8000 -t public` démarre l'application
-- [ ] `public/index.php` est le seul fichier PHP accessible directement
-- [ ] Les six routes fonctionnent, avec des adresses sans `.php`
-- [ ] 404 et 405 renvoyés avec le bon code HTTP et une page d'erreur dans la mise en page
-- [ ] Aucun gabarit n'accède à la base ni à `$_GET` ou `$_POST`
-- [ ] Connexion PDO ouverte une seule fois par requête
-- [ ] Toute valeur affichée est échappée, toute requête SQL est préparée
-- [ ] L'expérience de la partie 5 est décrite dans le journal
-- [ ] Journal rempli : étapes, journal IA, erreurs, tests, auto-évaluation
-- [ ] Journal poussé dans `journal/seance-03/` du dépôt public, numéro ETU renseigné
+- [x] `php init.php` recrée la base, `php -S localhost:8000 -t public` démarre l'application
+- [x] `public/index.php` est le seul fichier PHP accessible directement
+- [x] Les six routes fonctionnent, avec des adresses sans `.php`
+- [x] 404 et 405 renvoyés avec le bon code HTTP et une page d'erreur dans la mise en page
+- [x] Aucun gabarit n'accède à la base ni à `$_GET` ou `$_POST`
+- [x] Connexion PDO ouverte une seule fois par requête
+- [x] Toute valeur affichée est échappée, toute requête SQL est préparée
+- [x] L'expérience de la partie 5 est décrite dans le journal
+- [x] Journal rempli : étapes, journal IA, erreurs, tests, auto-évaluation
+- [x] Journal poussé dans `journal/seance-03/` du dépôt public, numéro ETU renseigné
 - [ ] Tag `seance-03` créé et poussé
 
 ---
