@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU003657 |
 | **Nom et prénom** | RAHERIMANDIMBY Ny Voary Tolojanahary |
-| **Date** | 23/12/2026 |
+| **Date** | 23/12/2026 & 29/12/2026 |
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/NyVoary/harmonisation-des-competences-m1.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
@@ -48,13 +48,14 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse : Avant rien et après le / final est ignoré.
-> Parce qu'on a préciser que public est la racine par la commande php -S localhost:8000 -t public.
+> Réponse : Avant rtrim, /equipements et /equipements/ étaient traités différemment. Si aucune route ne correspond à /equipements/, alors ça retourne 404, alors que c'est 200 pour /equipements. Après rtrim, les deux liens pointent vers /equipements, avec un code 200.
+> Réponse : Si la racine était le dossier du projet, les utilisateurs pourraient avoir accès à des fichiers qu'ils ne devraient pas voir, par exemple seance-03\data\pret.sqlite , qui contient les données de prêts . Avec public/ comme racine, le serveur répond 404 .
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse : `...` ouvre la boite de la boite de `$action(...)`.
-> 404 indique que le lien est vraiment inexistant mais 405 permet de dire que ca existe mais sous un autre verbe.
+> Réponse : array_map renvoie un tableau d'entiers. Puis ... ouvre ce tableau et donne chaque élément à $action. PHP appelle la fonction dont le nom est dans $action, celle qui correspond à l'URL demandée.
+> Réponse : 404 indique que le lien est vraiment inexistant, mais 405 permet de dire que ça existe, mais sous un autre verbe. Pour un 405, je vérifie si ça fonctionne pour d'autres verbes. Si c'est un 404, je dois vérifier que ça existe vraiment en base ou dans le code.
+> Réponse : Avant intval, c'est une chaîne de caractères, et après, ça devient un nombre entier. On convertit dans le routeur pour éviter d'oublier lorsqu'à l'avenir on ajoutera une nouvelle action.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
