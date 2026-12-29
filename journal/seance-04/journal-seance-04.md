@@ -35,7 +35,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 | 15:57 | 1 | Copie des extraits de code dans Database.php et dans Equipement.php. | Type de retour tableau associatif. | Boucle foreach. |
 | 16:48 | 2 | Remplissage des deux trous de app/autoload.php et det public/index/php. Script d'essaie et test. | init.php plantait parce qu'il chargeait encore src/config.php. | charger config/config.php et le chargeur, puis utiliser Database::connexion(). |
-| | 3 | | | |
+| 17:05 | 3 | Ecriture des classes Request, Controller, Router. Modèle Pret.php et les 3 controllers. | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -55,7 +55,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : `erreur()` est publique parce que le routeur n'est pas un contrôleur. Il doit pouvoir l'appeler pour répondre 404 ou 405.
+> Réponse : En regroupant la validation dans le modèle, le contrôleur reste court et la règle n'est écrite qu'à un seul endroit.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -108,6 +109,42 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
+- **Partie / niveau** : partie 3, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : Copie des fonctions de helpers.php vers Controller.php :*
+<?php
+namespace App\Core;
+
+class Controller
+{
+    public function __construct(){}
+
+    protected function vue(string $gabarit, array $donnees = [], string $titre = ''): void {
+        extract($donnees);
+        ob_start();
+        require RACINE . 'app/Views/' . $gabarit . '.php';
+        $contenu = ob_get_clean();
+        require RACINE . 'app/Views/layout.php';
+    }
+
+    protected function rediriger(string $chemin, int $code = 302): void {
+        header('Location: ' . url($chemin), true, $code);
+        exit;
+    }
+
+    public function erreur(int $code, string $message): void {
+        http_response_code($code);
+        vue('erreur', ['message' => $message], 'Erreur');
+        exit;
+    }
+}
+- **Prompt envoyé** : Comment on doit faire pour migrer les fonctions de helpers vers le Controller. J'ai essayé de recopier mais je sais qu'il reste encore des choses à corriher. Est-ce que tu peux me dire où est-ce que c'est incorrect et pourquoi?
+- **Réponse retenue (résumé)** : Il faut la forme raccourcie : public function __construct(protected Request $requete) {} pour le constructeur.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 3
+
 - **Partie / niveau** :
 - **Essai seul avant le prompt (durée, résultat)** :
 - **Prompt envoyé** :
@@ -115,8 +152,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 

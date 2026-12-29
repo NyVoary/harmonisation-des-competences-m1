@@ -21,21 +21,4 @@ function url(string $chemin): string {
     return '/' . ltrim($chemin, '/');
 }
 
-function vue(string $gabarit, array $donnees = [], string $titre = ''): void {
-    extract($donnees);
-    ob_start();
-    require RACINE . 'templates/' . $gabarit . '.php';
-    $contenu = ob_get_clean();
-    require RACINE . 'templates/layout.php';
-}
 
-function rediriger(string $chemin, int $code = 302): void {
-    header('Location: ' . url($chemin), true, $code);
-    exit;
-}
-
-function erreur(int $code, string $message): void {
-    http_response_code($code);
-    vue('erreur', ['message' => $message], 'Erreur');
-    exit;
-}
