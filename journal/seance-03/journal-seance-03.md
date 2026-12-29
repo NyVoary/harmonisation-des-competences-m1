@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/NyVoary/harmonisation-des-competences-m1.git |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | a795b26 |
 | **Système et version de PHP** | Windows, PHP 8.5.1 |
 
 ---
