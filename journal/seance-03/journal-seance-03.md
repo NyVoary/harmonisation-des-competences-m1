@@ -41,7 +41,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 21:13 | 2 | 2.1 et 2.2 : completions des trous. 2.3 : suppression des codes 1.1 et ajout de nouveaux require. Ajout de 6 fonctions provisoires dans actions.php. Test dans navigateur. | | |
 | 11:13 | 3 | Déplacer dans helpers la fonction e() qui était dans db.php. Ajout de classe_etat() dans helpers.php. Déplacer la fonction erreur() dans helpers.php.Copie des header.php et de footer.php dans layout.php. Page d'erreur dans erreur.php. Ecrire les fonctions dans actions.php. Migration des gabarits liste.php, detail.php et formulaire.php . Écriture de action_enregistrer() et action_retour(). Modification de init.php. Suppression de inc/. Test des six routes. |  |  |
 | 14:14 | 4 | Test des 9 requêtes dans le navigateur sauf pour curl.exe -I -X POST http://localhost:8000/equipements et pour  | | |
-| | 5 | | | |
+| 14:29 | 5 | Expérience sur une copie du projet : base déplacée dans public/ avec DB_FILE modifié, puis remise dans data/. Test de quatre adresses avec curl. | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -64,7 +64,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Les fichiers qui contiennent des données sensibles doivent rester en dehors du dossier public, parce que tout ce qui est dans `public/` peut être téléchargé par n'importe qui.
 
 ---
 
@@ -86,10 +86,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : `http://localhost:8000/pret.sqlite` répond 200. Le navigateur télécharge le fichier.
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404 pour les trois, avec « Page introuvable. ».
+- **Explication du risque** : Quand la base est dans `public/`, n'importe qui qui connaît l'adresse peut la télécharger.
+- **Règle d'architecture retenue** : Tout ce qui n'est pas fait pour être envoyé tel quel au navigateur reste en dehors de `public/`.
 
 ---
 
