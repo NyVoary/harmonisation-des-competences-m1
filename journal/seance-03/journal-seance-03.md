@@ -185,23 +185,25 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Le point d'entrée unique est comme une porte d'un immeuble et où est redirigé les visiteurs selon leur demande.
+> Il résout le problème de la séance 2 : chaque page était un fichier `.php` accessible directement, avec le `require`, l'en-tête et le pied de page répétés, et le `.php` dans l'adresse.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Pour éviter que des fichiers contenant des données sensibles ne soit accessible depuis le navigateur.
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Ca contient le chemin demandé suivi des paramètres, par exemple `/equipements/3?q=cam`, sans le nom de domaine. 
+> On isole le chemin avec `parse_url(..., PHP_URL_PATH)`, puis on retire la barre finale avec `rtrim`.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 c'est quand le lien demandé n'existe pas mais 405 c'est quand ça existe mais sous un autre verbe.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+>`ob_start()` commence à garder en mémoire tout ce qui est affiché. `ob_get_clean()` arrête cette capture et donne le texte gardé, qui est rangé dans `$contenu`.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
