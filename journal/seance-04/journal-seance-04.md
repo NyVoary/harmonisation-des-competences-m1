@@ -1,12 +1,12 @@
 # Journal de la séance 4 : MVC fait maison
 
 | | |
-|---|---|
+| --- | --- |
 | **Numéro ETU** | ETU003657 |
 | **Nom et prénom** | RAHERIMANDIMBY Ny Voary Tolojanahary |
-| **Date** | 29/12/26 & 30/12/26  |
+| **Date** | 29/12/26 & 30/12/26 |
 | **Durée réelle** | |
-| **Dépôt public** | https://github.com/NyVoary/harmonisation-des-competences-m1.git |
+| **Dépôt public** | <https://github.com/NyVoary/harmonisation-des-competences-m1.git> |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
 | **Dernier commit** | |
 | **Système et version de PHP** | Windows, PHP 8.5.1 |
@@ -18,7 +18,7 @@
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
 | Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☒ | ☐ |
 | Utiliser les espaces de noms et le chargement automatique | ☐ | ☒ | ☐ | ☐ |
 | Séparer modèle, vue et contrôleur | ☐ | ☐ | ☒ | ☐ |
@@ -32,7 +32,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 ## 2. Journal des étapes
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 15:57 | 1 | Copie des extraits de code dans Database.php et dans Equipement.php. | Type de retour tableau associatif. | Boucle foreach. |
 | 16:48 | 2 | Remplissage des deux trous de app/autoload.php et det public/index/php. Script d'essaie et test. | init.php plantait parce qu'il chargeait encore src/config.php. | charger config/config.php et le chargeur, puis utiliser Database::connexion(). |
 | 17:05 | 3 | Ecriture des classes Request, Controller, Router. Modèle Pret.php et les 3 controllers. | | |
@@ -72,11 +72,11 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 ## 3. Résultats de `php tests/modeles.php` et audit des dépendances (partie 5)
 
 | Test | Résultat observé | Conforme à l'attendu ? |
-|---|---|---|
+| --- | --- | --- |
 | Nombre de vérifications écrites et nombre réussies | 16 | Oui |
 | `grep -rn "Database" app/Controllers app/Views` | - | Oui |
-| `grep -rnE "echo|<html|<div" app/Models` | - | Oui |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | - | Oui |
+| `grep -rnE "echo | <html | <div" app/Models` | - | Oui |
+| `grep -rnE "\$_GET | \$_POST" app/Models app/Views` | - | Oui |
 | Routes de la séance 3 conservées (codes 200, 404, 405, 302) | Oui | Oui |
 
 ---
@@ -116,6 +116,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 - **Partie / niveau** : partie 3, niveau 2
 - **Essai seul avant le prompt (durée, résultat)** : Copie des fonctions de helpers.php vers Controller.php :*
+
 <?php
 namespace App\Core;
 
@@ -193,60 +194,64 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> modèle : lit et écrit les données et applique les règles de gestion.
+> vue : affiche des données déjà prêtes.
+> controleur : reçoit la requête, appelle le modèle, choisit la vue et lui transmet les données.
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> Un modèle ne contient ni HTML, ni `$_GET` ou `$_POST`, ni redirection.
+> Un contrôleur ou une vue ne contient aucune requête SQL et n'appelle pas `Database`.
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le chargeur automatique est appelé par PHP quand il rencontre une classe pas encore chargée. Il retire le préfixe `App\`, remplace les `\` du namespace par des `/`, ajoute `.php` et charge le fichier s'il existe.
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Pour isoler un cas particuler de chaque cas possible de la fonction et le comportement attendu. Il ne dépend ni de HTTP ni de l'affichage. Il utilise aussi une base temporaire, donc il ne touche pas aux vraies données.
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Une méthode `static` est une méthode identique et partagée par tous les objets de la classe mais une méthode d'instance est une méthode de l'objet directement.
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> L'api renvoie du HTML pour les adresses qui n'existent pas.
+> Les routeurs et les controlleurs ne sont pas testés.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : tester pour vérifier.
+- **Une notion encore floue** : adapter du code au projet.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : Router.php, ligne 27
+- **Part du travail assistée par l'IA** (estimation en %) : environ 45%
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 5** :
+  1. Le router (Router)
+  2. Le chargeur automatique
+  3. Les méthodes json() et rediriger()
+- **Question à poser en début de séance 5** : comment une bibliothèque sait-elle où trouver ses classes, sans que j'écrive un chargeur ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☒ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☒ | ☐ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☒ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-04/` du dépôt public
+- [x] Captures dans `journal/seance-04/captures/`
+- [x] Sources placées dans `seance-04/`, commits poussés
 - [ ] Tag `seance-04` créé et poussé

@@ -312,15 +312,15 @@ Répondez par écrit dans le journal, de mémoire :
 
 ## 5. Critères de validation
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Classes rangées par espace de noms et chargées automatiquement
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] La validation est dans le modèle `Pret`
-- [ ] Mêmes adresses et mêmes codes HTTP qu'à la séance 3
-- [ ] Au moins huit vérifications dans `tests/modeles.php`, toutes réussies
-- [ ] Expériences A et B décrites dans le journal
-- [ ] Journal rempli : étapes, journal IA, erreurs, tests, auto-évaluation
-- [ ] Journal poussé dans `journal/seance-04/` du dépôt public, numéro ETU renseigné
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Classes rangées par espace de noms et chargées automatiquement
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] La validation est dans le modèle `Pret`
+- [x] Mêmes adresses et mêmes codes HTTP qu'à la séance 3
+- [x] Au moins huit vérifications dans `tests/modeles.php`, toutes réussies
+- [x] Expériences A et B décrites dans le journal
+- [x] Journal rempli : étapes, journal IA, erreurs, tests, auto-évaluation
+- [x] Journal poussé dans `journal/seance-04/` du dépôt public, numéro ETU renseigné
 - [ ] Tag `seance-04` créé et poussé
 
 ---
