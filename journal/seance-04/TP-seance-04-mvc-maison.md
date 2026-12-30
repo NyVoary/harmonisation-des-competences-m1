@@ -321,7 +321,7 @@ Répondez par écrit dans le journal, de mémoire :
 - [x] Expériences A et B décrites dans le journal
 - [x] Journal rempli : étapes, journal IA, erreurs, tests, auto-évaluation
 - [x] Journal poussé dans `journal/seance-04/` du dépôt public, numéro ETU renseigné
-- [ ] Tag `seance-04` créé et poussé
+- [x] Tag `seance-04` créé et poussé
 
 ---
 
