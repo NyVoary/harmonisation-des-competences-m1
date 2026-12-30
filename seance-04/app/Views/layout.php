@@ -7,7 +7,8 @@ $contenu = $contenu ?? '';
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
   <link href="<?= url('/css/style.css') ?>" rel="stylesheet">
   <title><?= e($titre) ?></title>
 </head>
@@ -22,9 +23,18 @@ $contenu = $contenu ?? '';
     </button>
     <div class="collapse navbar-collapse" id="menu">
       <ul class="navbar-nav">
-        <li class="nav-item"><a class="nav-link <?= $chemin === '/' ? 'active' : '' ?>" href="<?= url('/') ?>">Accueil</a></li>
-        <li class="nav-item"><a class="nav-link <?= str_starts_with($chemin, '/equipements') ? 'active' : '' ?>" href="<?= url('/equipements') ?>">Équipements</a></li>
-        <li class="nav-item"><a class="nav-link <?= $chemin === '/prets/nouveau' ? 'active' : '' ?>" href="<?= url('/prets/nouveau') ?>">Nouveau prêt</a></li>
+        <li class="nav-item">
+          <a class="nav-link <?= $chemin === '/' ? 'active' : '' ?>"
+             href="<?= url('/') ?>">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <?= str_starts_with($chemin, '/equipements') ? 'active' : '' ?>"
+             href="<?= url('/equipements') ?>">Équipements</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <?= $chemin === '/prets/nouveau' ? 'active' : '' ?>"
+             href="<?= url('/prets/nouveau') ?>">Nouveau prêt</a>
+        </li>
       </ul>
     </div>
   </div>

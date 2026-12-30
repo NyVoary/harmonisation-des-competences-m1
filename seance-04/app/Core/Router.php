@@ -24,7 +24,8 @@ class Router
             array_shift($trouve);
             [$classe, $methode_controleur] = $action;
             $controleur = new $classe($requete);
-            $controleur->$methode_controleur(...array_map('intval', $trouve));
+            $parametres = array_map('intval', $trouve);
+            $controleur->$methode_controleur(...$parametres);
             return;
         }
 

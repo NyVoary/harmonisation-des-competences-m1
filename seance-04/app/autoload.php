@@ -5,7 +5,9 @@ spl_autoload_register(function (string $classe): void {
         return;
     }
 
-    $chemin = __DIR__ . '/' . str_replace('\\', '/', substr($classe, strlen($prefixe))) . '.php';
+    $sans_prefixe = substr($classe, strlen($prefixe));
+    $relatif      = str_replace('\\', '/', $sans_prefixe);
+    $chemin       = __DIR__ . '/' . $relatif . '.php';
     if (is_file($chemin)) {
         require $chemin;
     }

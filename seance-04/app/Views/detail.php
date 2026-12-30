@@ -11,11 +11,14 @@ $prets      = $prets ?? [];
     <div class="card-body">
       <p class="card-text">
         <?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?>
-        <span class="badge <?= classe_etat($equipement['etat']) ?>"><?= e($equipement['etat']) ?></span>
+        <span class="badge <?= classe_etat($equipement['etat']) ?>">
+          <?= e($equipement['etat']) ?>
+        </span>
       </p>
 
       <?php if ($equipement['etat'] === 'Disponible'): ?>
-        <a href="<?= url('/prets/nouveau?equipement=' . (int) $equipement['id']) ?>" class="btn btn-outline-primary btn-sm">Emprunter</a>
+        <a href="<?= url('/prets/nouveau?equipement=' . (int) $equipement['id']) ?>"
+           class="btn btn-outline-primary btn-sm">Emprunter</a>
       <?php endif; ?>
     </div>
   </div>
@@ -27,12 +30,16 @@ $prets      = $prets ?? [];
     <ul>
       <?php foreach ($prets as $pret): ?>
         <li>
-          <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue']) ?>
+          <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?>
+          → <?= e($pret['date_retour_prevue']) ?>
           <?php if ($pret['date_retour_effective']): ?>
             (rendu le <?= e($pret['date_retour_effective']) ?>)
           <?php else: ?>
-            <form method="post" action="<?= url('/prets/' . (int) $pret['id'] . '/retour') ?>" class="d-inline">
-              <button type="submit" class="btn btn-sm btn-outline-secondary">Marquer comme rendu</button>
+            <form method="post"
+                  action="<?= url('/prets/' . (int) $pret['id'] . '/retour') ?>"
+                  class="d-inline">
+              <button type="submit"
+                      class="btn btn-sm btn-outline-secondary">Marquer comme rendu</button>
             </form>
           <?php endif; ?>
         </li>

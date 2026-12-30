@@ -47,7 +47,8 @@ class Pret
 
     public static function deEquipement(int $id): array
     {
-        $stmt = Database::connexion()->prepare(
+        $pdo = Database::connexion();
+        $stmt = $pdo->prepare(
             'SELECT id, emprunteur, date_sortie, date_retour_prevue, date_retour_effective
              FROM prets WHERE equipement_id = :id ORDER BY date_sortie DESC, id DESC'
         );
@@ -57,7 +58,8 @@ class Pret
 
     public static function trouver(int $id): array|false
     {
-        $stmt = Database::connexion()->prepare('SELECT * FROM prets WHERE id = :id');
+        $pdo = Database::connexion();
+        $stmt = $pdo->prepare('SELECT * FROM prets WHERE id = :id');
         $stmt->execute([':id' => $id]);
         return $stmt->fetch();
     }
@@ -70,8 +72,10 @@ class Pret
             $pdo->beginTransaction();
 
             $ajout = $pdo->prepare(
-                'INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques)
-                 VALUES (:equipement_id, :nom, :email, :date_sortie, :date_retour, :remarques)'
+                'INSERT INTO prets
+                    (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques)
+                 VALUES
+                    (:equipement_id, :nom, :email, :date_sortie, :date_retour, :remarques)'
             );
             $ajout->execute([
                 ':equipement_id' => (int) $valeurs['equipement_id'],
@@ -107,7 +111,10 @@ class Pret
         try {
             $pdo->beginTransaction();
 
-            $maj = $pdo->prepare("UPDATE prets SET date_retour_effective = date('now') WHERE id = :id AND date_retour_effective IS NULL");
+            $maj = $pdo->prepare(
+                "UPDATE prets SET date_retour_effective = date('now')
+                 WHERE id = :id AND date_retour_effective IS NULL"
+            );
             $maj->execute([':id' => $id]);
             if ($maj->rowCount() === 0) {
                 $pdo->rollBack();
