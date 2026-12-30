@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU003657 |
 | **Nom et prénom** | RAHERIMANDIMBY Ny Voary Tolojanahary |
-| **Date** | 29/12/26  |
+| **Date** | 29/12/26 & 30/12/26  |
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/NyVoary/harmonisation-des-competences-m1.git |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 15:57 | 1 | Copie des extraits de code dans Database.php et dans Equipement.php. | Type de retour tableau associatif. | Boucle foreach. |
 | 16:48 | 2 | Remplissage des deux trous de app/autoload.php et det public/index/php. Script d'essaie et test. | init.php plantait parce qu'il chargeait encore src/config.php. | charger config/config.php et le chargeur, puis utiliser Database::connexion(). |
 | 17:05 | 3 | Ecriture des classes Request, Controller, Router. Modèle Pret.php et les 3 controllers. | | |
-| | 4 | | | |
+| 10:35 | 4 | Création de modeles.php avec une base temporaire. Création de la base avec schema.sql. Ecriture de la fonction verifier(). Ajoute des vérifications sur Equipement et Pret. Ajout de deconnexion(). Test de modeles.php. | Ne pas toucher à la vraie base. Fichier temporaire restait ouvert sous Windows. | Définir DB_FILE avant la config, avec un if(!defined(...)) dans config.php. Libérer $pdo et appeler Database::deconnexion(). |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -60,7 +60,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : Les parties de ce que les vues rendent dans le navigateur est impossible à tester parce qu'ils dépendent de la requête et de la réponse HTTP. C'est vrai aussi pour Request, Router et les contrôleurs, qui lisent $_SERVER, $_GET et $_POST, et qui redirigent avec header() et exit. Tes
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -144,6 +144,16 @@ class Controller
 - **Apprentissage (une phrase, avec vos mots)** :
 
 ### Échange n° 3
+
+- **Partie / niveau** : partie 4, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : J'ai écrit modeles.php mais je ne suis pas encore à l'aise avec les cas à tester.
+- **Prompt envoyé** : On est à la partie 4 où je dois écrire des fonctions pour faire des vérifications de comportements. Je suis bloquée, est-ce que tu peux me dire ce qui est déjà bien et ce qui est vraiment à corriger et comment le corriger?
+- **Réponse retenue (résumé)** :
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Test de php tests/modeles.php.
+- **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 4
 
 - **Partie / niveau** :
 - **Essai seul avant le prompt (durée, résultat)** :
