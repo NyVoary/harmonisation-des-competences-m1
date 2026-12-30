@@ -34,6 +34,13 @@ class Pret
         if (!Equipement::estDisponible($equipement_id)) {
             $erreurs[] = 'Cet équipement n\'existe pas ou n\'est pas disponible.';
         }
+        
+        if ($date_sortie !== '' && $date_retour !== '') {
+            $durree = (strtotime($date_retour) - strtotime($date_sortie)) / (60 * 60 * 24);
+            if ($durree > 14) {
+                $erreurs[] = 'La durée maximale de prêt est de 14 jours.';
+            }
+        }
 
         return $erreurs;
     }

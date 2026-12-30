@@ -59,6 +59,12 @@ verifier(Equipement::estDisponible(3) === true, "après rendre(), l'équipement 
 $decompte = Equipement::decompte();
 verifier($decompte['Disponible'] === 2, 'decompte() compte 2 équipements disponibles');
 
+$valeurs_15_jours = array_merge($valeurs, ['date_sortie' => '2026-12-15', 'date_retour' => '2026-12-30']);
+verifier(count(Pret::valider($valeurs_15_jours)) === 1, 'valider() refuse un prêt de 15 jours');
+
+$valeurs_14_jours = array_merge($valeurs, ['date_sortie' => '2026-12-15', 'date_retour' => '2026-12-29']);
+verifier(Pret::valider($valeurs_14_jours) === [], 'valider() accepte un prêt de 14 jours');
+
 $pdo = null;
 Database::deconnexion();
 unlink(DB_FILE);
