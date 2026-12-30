@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 16:48 | 2 | Remplissage des deux trous de app/autoload.php et det public/index/php. Script d'essaie et test. | init.php plantait parce qu'il chargeait encore src/config.php. | charger config/config.php et le chargeur, puis utiliser Database::connexion(). |
 | 17:05 | 3 | Ecriture des classes Request, Controller, Router. Modèle Pret.php et les 3 controllers. | | |
 | 10:35 | 4 | Création de modeles.php avec une base temporaire. Création de la base avec schema.sql. Ecriture de la fonction verifier(). Ajoute des vérifications sur Equipement et Pret. Ajout de deconnexion(). Test de modeles.php. | Ne pas toucher à la vraie base. Fichier temporaire restait ouvert sous Windows. | Définir DB_FILE avant la config, avec un if(!defined(...)) dans config.php. Libérer $pdo et appeler Database::deconnexion(). |
-| | 5 | | | |
+| 11:42 | 5 | Modification de Pret::valider() pour ajouter une nouvelle condition. Nouvelle test dans modeles.php pour tester la nouvelle condition implémentée. | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -64,7 +64,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : 1 seul fichier : Pret::valider(). Plus tests/modeles.php pour les tests.
+> Réponse : 1 seul aussi, donc même effort mais code moins lisible.
 
 ---
 
@@ -72,19 +73,23 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 16 | Oui |
+| `grep -rn "Database" app/Controllers app/Views` | - | Oui |
+| `grep -rnE "echo|<html|<div" app/Models` | - | Oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | - | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | Oui | Oui |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : $durree = (strtotime($date_retour) - strtotime($date_sortie)) / (60 * 60 * 24);
+        if ($durree > 14) {
+            $erreurs[] = 'La durée maximale de prêt est de 14 jours.';
+        }
+dans Pret.php
+- **Même modification dans la séance 2 : fichiers concernés** : 1 seule aussi formulaire.php
+- **Conclusion sur la séparation des responsabilités** : Le nombre de fichiers ne change pas. Ce qui change, c'est que la règle est isolée dans le modèle.
 
 ---
 
