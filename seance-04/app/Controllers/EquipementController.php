@@ -29,4 +29,10 @@ class EquipementController extends Controller
             'prets'      => Pret::deEquipement($id),
         ], 'Détail');
     }
+
+    public function api(): void
+    {
+        $equipements = Equipement::tous();
+        $this->json($equipements);
+    }
 }

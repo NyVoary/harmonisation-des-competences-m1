@@ -38,7 +38,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 17:05 | 3 | Ecriture des classes Request, Controller, Router. Modèle Pret.php et les 3 controllers. | | |
 | 10:35 | 4 | Création de modeles.php avec une base temporaire. Création de la base avec schema.sql. Ecriture de la fonction verifier(). Ajoute des vérifications sur Equipement et Pret. Ajout de deconnexion(). Test de modeles.php. | Ne pas toucher à la vraie base. Fichier temporaire restait ouvert sous Windows. | Définir DB_FILE avant la config, avec un if(!defined(...)) dans config.php. Libérer $pdo et appeler Database::deconnexion(). |
 | 11:42 | 5 | Modification de Pret::valider() pour ajouter une nouvelle condition. Nouvelle test dans modeles.php pour tester la nouvelle condition implémentée. | | |
-| | 6 | | | |
+| 13:03 | 6 | Ecire la fonction dans Controller.php. Ecrire api() dans EquipementController.php. Ajout de la route. Test avec curl. | | |
 
 ### Questions posées par le TP
 
@@ -160,10 +160,10 @@ class Controller
 
 ### Échange n° 4
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : partie 6, niveau 3
+- **Essai seul avant le prompt (durée, résultat)** : J'ai fait la singature de la fonction json() dans core/Controller.php mais j'ai besoin d'aide pour la suite.
+- **Prompt envoyé** : La signature de la fonction json() dont nous avons besoin pour le défi C de la partie 6 est déjà dans Controller.php. Mais est-ce que tu peux vérifier ce qui ne marche pas dedans et me donner des suggestions de corrections?
+- **Réponse retenue (résumé)** : ajouter un paramètre array $donnees. Après l'en-tête, afficher json_encode($donnees, JSON_UNESCAPED_UNICODE) avec echo. Ajouter ; charset=utf-8 à la valeur de Content-Type. Ajouter un paramètre int $code = 200 et appeler http_response_code($code) avant l'en-tête.
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
@@ -182,10 +182,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : C
+- **Démarche suivie** : Ecrire json() dans Controller.php. Ecrire api() dans EquipementController. Ajouter la route. Tester avec curl.exe -i http://localhost:8000/api/equipements
+- **Résultat** (captures dans `journal/seance-04/captures/`) : -
+- **Limites constatées** : les erreurs 404 et 405 renvoient du HTML au lieu de JSON, par exemple avec curl.exe -i http://localhost:8000/api/inconnu.
 
 ---
 
